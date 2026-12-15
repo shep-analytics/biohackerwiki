@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://biohackerwiki.com/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://biohackerwiki.com/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://biohackerwiki.com/about/corrections</loc><lastmod>2026-10-31</lastmod></url>
   <url><loc>https://biohackerwiki.com/about/disclaimer</loc><lastmod>2026-10-31</lastmod></url>
   <url><loc>https://biohackerwiki.com/about/evidence-levels</loc><lastmod>2026-11-02</lastmod></url>
@@ -21,12 +21,12 @@
   <url><loc>https://biohackerwiki.com/lifestyle-protocols/high-intensity-interval-training/studies</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://biohackerwiki.com/lifestyle-protocols/ketogenic-diet</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://biohackerwiki.com/lifestyle-protocols/ketogenic-diet/studies</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://biohackerwiki.com/lifestyle-protocols/mediterranean-diet</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://biohackerwiki.com/lifestyle-protocols/mediterranean-diet/studies</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://biohackerwiki.com/lifestyle-protocols/mediterranean-diet</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/lifestyle-protocols/mediterranean-diet/studies</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://biohackerwiki.com/lifestyle-protocols/pilates</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://biohackerwiki.com/lifestyle-protocols/pilates/studies</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://biohackerwiki.com/lifestyle-protocols/red-meat</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://biohackerwiki.com/lifestyle-protocols/red-meat/studies</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://biohackerwiki.com/lifestyle-protocols/red-meat</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/lifestyle-protocols/red-meat/studies</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://biohackerwiki.com/lifestyle-protocols/sauna-bathing</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://biohackerwiki.com/lifestyle-protocols/sauna-bathing/studies</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://biohackerwiki.com/lifestyle-protocols/tai-chi</loc><lastmod>2026-12-01</lastmod></url>
@@ -40,51 +40,57 @@
   <url><loc>https://biohackerwiki.com/nootropics/caffeine-and-l-theanine/studies</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://biohackerwiki.com/nootropics/ginkgo-biloba</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://biohackerwiki.com/nootropics/ginkgo-biloba/studies</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://biohackerwiki.com/nootropics/rhodiola-rosea</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://biohackerwiki.com/nootropics/rhodiola-rosea/studies</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://biohackerwiki.com/nootropics/rhodiola-rosea</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/nootropics/rhodiola-rosea/studies</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://biohackerwiki.com/prescription-drugs</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://biohackerwiki.com/prescription-drugs/liraglutide</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://biohackerwiki.com/prescription-drugs/liraglutide/studies</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://biohackerwiki.com/prescription-drugs/menopausal-hormone-therapy</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://biohackerwiki.com/prescription-drugs/menopausal-hormone-therapy/studies</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://biohackerwiki.com/prescription-drugs/metformin</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://biohackerwiki.com/prescription-drugs/metformin/studies</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://biohackerwiki.com/prescription-drugs/metformin/studies</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://biohackerwiki.com/prescription-drugs/rapamycin</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://biohackerwiki.com/prescription-drugs/rapamycin/studies</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://biohackerwiki.com/prescription-drugs/semaglutide</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://biohackerwiki.com/prescription-drugs/semaglutide/studies</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://biohackerwiki.com/prescription-drugs/tirzepatide</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://biohackerwiki.com/prescription-drugs/tirzepatide/studies</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://biohackerwiki.com/prescription-drugs/tirzepatide/studies</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://biohackerwiki.com/research-peptides-compounds</loc><lastmod>2026-11-02</lastmod></url>
   <url><loc>https://biohackerwiki.com/research-peptides-compounds/bpc-157</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://biohackerwiki.com/research-peptides-compounds/bpc-157/studies</loc><lastmod>2026-10-31</lastmod></url>
   <url><loc>https://biohackerwiki.com/sleep-circadian</loc><lastmod>2026-11-02</lastmod></url>
-  <url><loc>https://biohackerwiki.com/sleep-circadian/melatonin</loc><lastmod>2026-11-03</lastmod></url>
+  <url><loc>https://biohackerwiki.com/sleep-circadian/melatonin</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://biohackerwiki.com/sleep-circadian/melatonin-compared-with-other-sleep-aids</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://biohackerwiki.com/sleep-circadian/melatonin/studies</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://biohackerwiki.com/sleep-circadian/melatonin/studies</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://biohackerwiki.com/sleep-circadian/morning-light-exposure</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://biohackerwiki.com/sleep-circadian/morning-light-exposure/studies</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://biohackerwiki.com/studies/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://biohackerwiki.com/supplements</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://biohackerwiki.com/supplements/ashwagandha</loc><lastmod>2026-11-19</lastmod></url>
-  <url><loc>https://biohackerwiki.com/supplements/ashwagandha/studies</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://biohackerwiki.com/sleep-circadian/morning-light-exposure/studies</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/studies/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/ashwagandha</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/ashwagandha/studies</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/berberine</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/berberine/studies</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/cbd</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/cbd/studies</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/choline</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/choline/studies</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/coq10</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/coq10/studies</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/creatine</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/creatine/studies</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://biohackerwiki.com/supplements/curcumin</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://biohackerwiki.com/supplements/curcumin/studies</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://biohackerwiki.com/supplements/glutamine</loc><lastmod>2026-11-19</lastmod></url>
-  <url><loc>https://biohackerwiki.com/supplements/glutamine/studies</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://biohackerwiki.com/supplements/inositol</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://biohackerwiki.com/supplements/inositol/studies</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/curcumin</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/curcumin/studies</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/ginger</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/ginger/studies</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/glutamine</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/glutamine/studies</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/inositol</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/inositol/studies</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/magnesium</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/magnesium-forms-compared</loc><lastmod>2026-11-21</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/magnesium/studies</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://biohackerwiki.com/supplements/omega-3-fatty-acids</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://biohackerwiki.com/supplements/omega-3-fatty-acids/studies</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/omega-3-fatty-acids</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/omega-3-fatty-acids/studies</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/polyphenols</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/polyphenols/studies</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/prebiotics</loc><lastmod>2026-11-03</lastmod></url>
@@ -93,6 +99,8 @@
   <url><loc>https://biohackerwiki.com/supplements/probiotics/studies</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/resveratrol</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/resveratrol/studies</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/saffron</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://biohackerwiki.com/supplements/saffron/studies</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/vitamin-b12</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/vitamin-b12/studies</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://biohackerwiki.com/supplements/vitamin-d</loc><lastmod>2026-11-19</lastmod></url>
