@@ -1,0 +1,420 @@
+[
+ {
+  "name": "search year stored as study count, before the fix",
+  "source": "92ab2e0^ PMID 38956175",
+  "expect": [
+   "pooled-over-n",
+   "pooled-year"
+  ],
+  "rows": [
+   {
+    "topic": "time-restricted-eating",
+    "pmid": "38956175",
+    "title": "The effects of intermittent fasting on body composition and cardiometabolic health in adults with prediabetes or type 2 diabetes: A systematic review and meta-analysis.",
+    "first_author": "Khalafi",
+    "year": "2024",
+    "journal": "Diabetes Obes Metab",
+    "design": "Meta-analysis",
+    "n": 1101,
+    "studies_pooled": 2024,
+    "design_n": "Meta-analysis, 2024 studies, n=1,101",
+    "score": 5,
+    "score_reason": "MA +large",
+    "finding": "Intermittent fasting is effective for weight loss and specific cardiometabolic health markers in individuals with prediabetes or T2D. Additionally, IF is associated with a reduction in body weight and BMI compared to CR, without effects on glycaemic markers, lipid profiles or blood pressure.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38956175/"
+   }
+  ]
+ },
+ {
+  "name": "search year stored as study count, after the fix",
+  "source": "92ab2e0 PMID 38956175",
+  "expect": [
+   "score-stale"
+  ],
+  "rows": [
+   {
+    "topic": "time-restricted-eating",
+    "pmid": "38956175",
+    "title": "The effects of intermittent fasting on body composition and cardiometabolic health in adults with prediabetes or type 2 diabetes: A systematic review and meta-analysis.",
+    "first_author": "Khalafi",
+    "year": "2024",
+    "journal": "Diabetes Obes Metab",
+    "design": "Meta-analysis",
+    "n": 1101,
+    "studies_pooled": 14,
+    "design_n": "Meta-analysis, 14 studies, n=1,101",
+    "score": 5,
+    "score_reason": "MA +large",
+    "finding": "Intermittent fasting is effective for weight loss and specific cardiometabolic health markers in individuals with prediabetes or T2D. Additionally, IF is associated with a reduction in body weight and BMI compared to CR, without effects on glycaemic markers, lipid profiles or blood pressure.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38956175/"
+   }
+  ]
+ },
+ {
+  "name": "search year stored as study count, few studies, before the fix",
+  "source": "92ab2e0^ PMID 37568063",
+  "expect": [
+   "pooled-over-n",
+   "pooled-year"
+  ],
+  "rows": [
+   {
+    "topic": "resveratrol",
+    "pmid": "37568063",
+    "title": "Effects of resveratrol on polycystic ovarian syndrome: a systematic review and meta-analysis of randomized controlled trials.",
+    "first_author": "Larik",
+    "year": "2024",
+    "journal": "Endocrine",
+    "design": "Meta-analysis",
+    "n": 84,
+    "studies_pooled": 2023,
+    "design_n": "Meta-analysis, 2023 studies, n=84",
+    "score": 5,
+    "score_reason": "MA +large",
+    "finding": "As per the results of our analysis, resveratrol demonstrates mild therapeutic potential for the sufferers of PCOS, and cannot replace the current established treatment guidelines. However, further comprehensive RCTs are required in order to assess the efficacy in long-term dosing and the safety profile of the use of resveratrol.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37568063/",
+    "searched": "2026-11-03"
+   }
+  ]
+ },
+ {
+  "name": "search year stored as study count, few studies, after the fix",
+  "source": "92ab2e0 PMID 37568063",
+  "expect": [
+   "score-stale"
+  ],
+  "rows": [
+   {
+    "topic": "resveratrol",
+    "pmid": "37568063",
+    "title": "Effects of resveratrol on polycystic ovarian syndrome: a systematic review and meta-analysis of randomized controlled trials.",
+    "first_author": "Larik",
+    "year": "2024",
+    "journal": "Endocrine",
+    "design": "Meta-analysis",
+    "n": 84,
+    "studies_pooled": 3,
+    "design_n": "Meta-analysis, 3 studies, n=84",
+    "score": 5,
+    "score_reason": "MA +large",
+    "finding": "As per the results of our analysis, resveratrol demonstrates mild therapeutic potential for the sufferers of PCOS, and cannot replace the current established treatment guidelines. However, further comprehensive RCTs are required in order to assess the efficacy in long-term dosing and the safety profile of the use of resveratrol.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37568063/",
+    "searched": "2026-11-03"
+   }
+  ]
+ },
+ {
+  "name": "search year stored as study count, score still right, before the fix",
+  "source": "92ab2e0^ PMID 42469600",
+  "expect": [
+   "pooled-year"
+  ],
+  "rows": [
+   {
+    "topic": "melatonin",
+    "pmid": "42469600",
+    "title": "Prevalence of Benzodiazepine, Z-Drug and Melatonin Use in Australian Residential Aged Care Facilities: A Systematic Review and Meta-Analysis.",
+    "first_author": "Liu",
+    "year": "2026",
+    "journal": "Australas J Ageing",
+    "design": "Meta-analysis",
+    "n": 658585,
+    "studies_pooled": 2000,
+    "design_n": "Meta-analysis, 2000 studies, n=658,585",
+    "score": 5,
+    "score_reason": "MA +large",
+    "finding": "One in three Australian residents in RACFs use benzodiazepines and/or Z-drugs. Targeted interventions are needed to ensure their use is consistent with evidence-based practice and residents' clinical needs.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42469600/"
+   }
+  ]
+ },
+ {
+  "name": "search year stored as study count, score still right, after the fix",
+  "source": "92ab2e0 PMID 42469600",
+  "expect": [],
+  "rows": [
+   {
+    "topic": "melatonin",
+    "pmid": "42469600",
+    "title": "Prevalence of Benzodiazepine, Z-Drug and Melatonin Use in Australian Residential Aged Care Facilities: A Systematic Review and Meta-Analysis.",
+    "first_author": "Liu",
+    "year": "2026",
+    "journal": "Australas J Ageing",
+    "design": "Meta-analysis",
+    "n": 658585,
+    "studies_pooled": 52,
+    "design_n": "Meta-analysis, 52 studies, n=658,585",
+    "score": 5,
+    "score_reason": "MA +large",
+    "finding": "One in three Australian residents in RACFs use benzodiazepines and/or Z-drugs. Targeted interventions are needed to ensure their use is consistent with evidence-based practice and residents' clinical needs.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42469600/"
+   }
+  ]
+ },
+ {
+  "name": "tiny RCT participant count, before the fix",
+  "source": "26d9433^ PMID 14694498",
+  "expect": [
+   "n-tiny"
+  ],
+  "rows": [
+   {
+    "topic": "creatine",
+    "pmid": "14694498",
+    "title": "Creatine monohydrate supplementation does not increase muscle strength, lean body mass, or muscle phosphocreatine in patients with myotonic dystrophy type 1.",
+    "first_author": "Tarnopolsky",
+    "year": "2004",
+    "journal": "Muscle Nerve",
+    "design": "RCT",
+    "n": 1,
+    "studies_pooled": null,
+    "design_n": "RCT, n=1",
+    "score": 3,
+    "score_reason": "RCT +blind -n<30",
+    "finding": "CrM supplementation did not increase any of the outcome measurements except for plasma creatinine concentration (but not creatinine clearance). Thus, CrM supplementation at 5 g daily does not have any effects on muscle strength, body composition, or activities of daily living in patients with DM1, perhaps because of a failure of the supplementation to increase muscle PCr/beta-ATP content.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/14694498/"
+   }
+  ]
+ },
+ {
+  "name": "tiny RCT participant count, after the fix",
+  "source": "26d9433 PMID 14694498",
+  "expect": [],
+  "rows": [
+   {
+    "topic": "creatine",
+    "pmid": "14694498",
+    "title": "Creatine monohydrate supplementation does not increase muscle strength, lean body mass, or muscle phosphocreatine in patients with myotonic dystrophy type 1.",
+    "first_author": "Tarnopolsky",
+    "year": "2004",
+    "journal": "Muscle Nerve",
+    "design": "RCT",
+    "n": 34,
+    "studies_pooled": null,
+    "design_n": "RCT, n=34",
+    "score": 4,
+    "score_reason": "RCT +blind",
+    "finding": "CrM supplementation did not increase any of the outcome measurements except for plasma creatinine concentration (but not creatinine clearance). Thus, CrM supplementation at 5 g daily does not have any effects on muscle strength, body composition, or activities of daily living in patients with DM1, perhaps because of a failure of the supplementation to increase muscle PCr/beta-ATP content.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/14694498/"
+   }
+  ]
+ },
+ {
+  "name": "COVID-19 read as 19 participants",
+  "source": "92ab2e0 PMID 39350561",
+  "expect": [
+   "n-covid"
+  ],
+  "rows": [
+   {
+    "topic": "vitamin-d",
+    "pmid": "39350561",
+    "title": "Effect of vitamin D supplementation on clinical outcomes in adult patients with COVID-19: A GRADE-assessed systematic review and meta-analysis of randomized controlled trials.",
+    "first_author": "Ghoreshi",
+    "year": "2024",
+    "journal": "Pharmacol Res Perspect",
+    "design": "Meta-analysis",
+    "n": 19,
+    "studies_pooled": 16,
+    "design_n": "Meta-analysis, 16 studies, n=19",
+    "score": 5,
+    "score_reason": "MA +large",
+    "finding": "No significant changes were found in ferritin, D-dimer, Hb concentrations, or in lymphocyte, neutrophil, and platelet counts (p > .05). In conclusion, while vitamin D supplementation did not significantly affect most COVID-19-related biomarkers, however, it reduces the length of hospital stay.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39350561/"
+   }
+  ]
+ },
+ {
+  "name": "coronavirus disease 2019 read as 2019 participants",
+  "source": "92ab2e0 PMID 34460132",
+  "expect": [
+   "n-covid"
+  ],
+  "rows": [
+   {
+    "topic": "melatonin",
+    "pmid": "34460132",
+    "title": "Melatonin effects on sleep quality and outcomes of COVID-19 patients: An open-label, randomized, controlled trial.",
+    "first_author": "Mousavi",
+    "year": "2022",
+    "journal": "J Med Virol",
+    "design": "RCT",
+    "n": 2019,
+    "studies_pooled": null,
+    "design_n": "RCT, n=2,019",
+    "score": 4,
+    "score_reason": "RCT open +n200",
+    "finding": "There was no significant difference in laboratory data, except for blood oxygen saturation, which has improved significantly in the melatonin group compared with the control group (95.81% vs. 93.65% respectively, p = 0.003). This clinical trial study showed that the combination of oral melatonin tablets and standard treatment could substantially improve sleep quality and blood oxygen saturation...",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34460132/"
+   }
+  ]
+ },
+ {
+  "name": "1759 screened articles stored as pooled studies (abstract: 8)",
+  "source": "92ab2e0 PMID 38502519",
+  "expect": [
+   "pooled-over-n",
+   "pooled-records"
+  ],
+  "rows": [
+   {
+    "topic": "liraglutide",
+    "pmid": "38502519",
+    "title": "Glucagon-Like Peptide-1 Receptor Agonists in Post-bariatric Surgery Patients: A Systematic Review and Meta-analysis.",
+    "first_author": "Dutta",
+    "year": "2024",
+    "journal": "Obes Surg",
+    "design": "Meta-analysis",
+    "n": 557,
+    "studies_pooled": 1759,
+    "design_n": "Meta-analysis, 1759 studies, n=557",
+    "score": 5,
+    "score_reason": "MA +large",
+    "finding": "Current data is encouraging regarding use of GLP1RAs for managing WG or IWL post-bariatric surgery. Deterioration of bone health and muscle mass remains a concern needing further evaluation.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38502519/",
+    "searched": "2026-11-03"
+   }
+  ]
+ },
+ {
+  "name": "2,661 articles truncated to 661",
+  "source": "92ab2e0 PMID 21365647",
+  "expect": [
+   "pooled-records"
+  ],
+  "rows": [
+   {
+    "topic": "menopausal-hormone-therapy",
+    "pmid": "21365647",
+    "title": "The effect of estrogen vs. combined estrogen-progestogen therapy on the risk of colorectal cancer.",
+    "first_author": "Lin",
+    "year": "2012",
+    "journal": "Int J Cancer",
+    "design": "Meta-analysis",
+    "n": null,
+    "studies_pooled": 661,
+    "design_n": "Meta-analysis, 661 studies",
+    "score": 5,
+    "score_reason": "MA +large",
+    "finding": "We found consistent evidence supporting the association between EPT and CRC risk reduction, regardless of recency. While literature for the association between ET and CRC risk is heterogeneous, our analyses suggest only current use of ET is associated with a decreased CRC risk.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21365647/",
+    "searched": "2026-11-03"
+   }
+  ]
+ },
+ {
+  "name": "11 301 participants truncated to 11",
+  "source": "92ab2e0 PMID 21205121",
+  "expect": [
+   "pooled-over-n"
+  ],
+  "rows": [
+   {
+    "topic": "metformin",
+    "pmid": "21205121",
+    "title": "Effect of metformin on cardiovascular events and mortality: a meta-analysis of randomized clinical trials.",
+    "first_author": "Lamanna",
+    "year": "2011",
+    "journal": "Diabetes Obes Metab",
+    "design": "Meta-analysis",
+    "n": 11,
+    "studies_pooled": 35,
+    "design_n": "Meta-analysis, 35 studies, n=11",
+    "score": 5,
+    "score_reason": "MA +large",
+    "finding": "Available evidence seems to exclude any overall harmful effect of metformin on cardiovascular risk, suggesting a possible benefit versus placebo/no treatment. The observed detrimental effect of the combination with sulphonylureas deserves further investigation.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21205121/"
+   }
+  ]
+ },
+ {
+  "name": "same paper, 34 in one topic and 34367 in another",
+  "source": "92ab2e0 PMID 41664890",
+  "expect": [
+   "cross-topic"
+  ],
+  "rows": [
+   {
+    "topic": "semaglutide",
+    "pmid": "41664890",
+    "title": "Who Wins the Battle Against Obesity? A Network Meta-Analysis Comparing Tirzepatide and Semaglutide.",
+    "first_author": "Bernardi",
+    "year": "2026",
+    "journal": "J Diabetes",
+    "design": "Meta-analysis",
+    "n": 34,
+    "studies_pooled": 28,
+    "design_n": "Meta-analysis, 28 studies, n=34",
+    "score": 5,
+    "score_reason": "MA +large",
+    "finding": "In this NMA, tirzepatide appeared to be superior to semaglutide in both body weight reduction and improvement of glycemic indices.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41664890/"
+   },
+   {
+    "topic": "tirzepatide",
+    "pmid": "41664890",
+    "title": "Who Wins the Battle Against Obesity? A Network Meta-Analysis Comparing Tirzepatide and Semaglutide.",
+    "first_author": "Bernardi",
+    "year": "2026",
+    "journal": "J Diabetes",
+    "design": "Meta-analysis",
+    "n": 34367,
+    "studies_pooled": 28,
+    "design_n": "Meta-analysis, 28 studies, n=34,367",
+    "score": 5,
+    "score_reason": "MA +large",
+    "finding": "In this NMA, tirzepatide appeared to be superior to semaglutide in both body weight reduction and improvement of glycemic indices.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41664890/",
+    "searched": "2026-11-24"
+   }
+  ]
+ },
+ {
+  "name": "large but correct pooled count (abstract: 166 studies)",
+  "source": "92ab2e0 PMID 38291943",
+  "expect": [],
+  "rows": [
+   {
+    "topic": "metformin",
+    "pmid": "38291943",
+    "title": "Association of metformin use and cancer incidence: a systematic review and meta-analysis.",
+    "first_author": "O'Connor",
+    "year": "2024",
+    "journal": "J Natl Cancer Inst",
+    "design": "Meta-analysis",
+    "n": null,
+    "studies_pooled": 166,
+    "design_n": "Meta-analysis, 166 studies",
+    "score": 4,
+    "score_reason": "MA +large -nonRCT",
+    "finding": "Metformin may be associated with a decreased risk of many cancer types, but high heterogeneity and risk of publication bias limit confidence in these results. Additional studies in populations without diabetes are needed to better understand the utility of metformin in cancer prevention.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38291943/"
+   }
+  ]
+ },
+ {
+  "name": "\"18 studies pooled (19 included)\" label is valid",
+  "source": "92ab2e0 PMID 40056718, score stale since 1c201a6",
+  "expect": [
+   "score-stale"
+  ],
+  "rows": [
+   {
+    "topic": "caffeine-and-l-theanine",
+    "pmid": "40056718",
+    "title": "The effects of L-theanine consumption on sleep outcomes: A systematic review and meta-analysis.",
+    "first_author": "Bulman",
+    "year": "2025",
+    "journal": "Sleep Med Rev",
+    "design": "Meta-analysis",
+    "n": 897,
+    "studies_pooled": 18,
+    "design_n": "Meta-analysis, 18 studies pooled (19 included), n=897",
+    "score": 4,
+    "score_reason": "MA",
+    "finding": "The findings indicate the potential use of L-theanine in the management of sleep disturbances; however, the lack of studies on \"pure\" L-theanine warrants further investigation. Future studies are needed to determine the adequate dose and duration of L-theanine supplementation for improving and maintaining sleep quality in healthy and clinical populations.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40056718/"
+   }
+  ]
+ }
+]

@@ -4,7 +4,7 @@ An open-source, community-driven knowledge base for biohacking, nootropics, supp
 
 ## 🌐 Live Wiki
 
-Coming soon — hosted on [Outline](https://www.getoutline.com/)
+https://biohackerwiki.com, with a [Study Browser](https://biohackerwiki.com/studies/) for the scored study lists.
 
 ## 🎯 Mission
 
@@ -15,22 +15,17 @@ Create a comprehensive, evidence-based resource for biohackers that:
 
 ## 📚 Documentation
 
-- [Governance](./GOVERNANCE.md) — Community rules, contributor tiers, moderation
-- [Contributing](./CONTRIBUTING.md) — How to add/edit content
-- [Article Template](./templates/article-template.md) — Standard format for entries
+- [Governance](./GOVERNANCE.md): Community rules, contributor tiers, moderation
+- [Contributing](./CONTRIBUTING.md): How to add/edit content
+- [Article Template](./templates/article-template.md): Standard format for entries
 
 ## 🚀 Deployment
 
-This wiki is deployed using:
-- **Platform**: [Outline](https://www.getoutline.com/) (Notion-like editor)
-- **Hosting**: [Railway](https://railway.app/) (one-click deploy)
-- **Database**: PostgreSQL (managed by Railway)
+The site runs on [Railway](https://railway.app/):
+- **Wiki**: [Wiki.js](https://js.wiki/) with PostgreSQL. Articles live there, not in this repo.
+- **Proxy**: [`proxy/`](./proxy/), a Caddy container in front of the wiki. It serves the Study Browser, sitemap, robots.txt and icons, handles redirects, and runs the [correction relay](./proxy/RELAY.md).
 
-### Quick Deploy
-1. Go to [Railway's Outline Template](https://railway.app/template/PFKwlY)
-2. Click "Deploy Now"
-3. Configure authentication (Google OAuth recommended)
-4. Start writing!
+A push to `main` redeploys the proxy. Before pushing, run `scripts/check_all.sh` (see [evals/README.md](./evals/README.md)). AI agents: read [AGENTS.md](./AGENTS.md) first.
 
 ## 🤝 Contributing
 
