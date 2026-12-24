@@ -4,7 +4,7 @@ An open-source, community-driven knowledge base for biohacking, nootropics, supp
 
 ## 🌐 Live Wiki
 
-Coming soon — hosted on [Outline](https://www.getoutline.com/)
+<https://biohackerwiki.com>, running on [Wiki.js](https://js.wiki/). Articles are edited there, not in this repository.
 
 ## 🎯 Mission
 
@@ -19,18 +19,13 @@ Create a comprehensive, evidence-based resource for biohackers that:
 - [Contributing](./CONTRIBUTING.md) — How to add/edit content
 - [Article Template](./templates/article-template.md) — Standard format for entries
 
+The wiki's own pages are the current rules, and these files are older than them: [How to Contribute](https://biohackerwiki.com/about/how-to-contribute), [Article Template](https://biohackerwiki.com/about/article-template), [Evidence Levels](https://biohackerwiki.com/about/evidence-levels).
+
 ## 🚀 Deployment
 
-This wiki is deployed using:
-- **Platform**: [Outline](https://www.getoutline.com/) (Notion-like editor)
-- **Hosting**: [Railway](https://railway.app/) (one-click deploy)
-- **Database**: PostgreSQL (managed by Railway)
-
-### Quick Deploy
-1. Go to [Railway's Outline Template](https://railway.app/template/PFKwlY)
-2. Click "Deploy Now"
-3. Configure authentication (Google OAuth recommended)
-4. Start writing!
+- **Wiki**: Wiki.js with PostgreSQL
+- **Proxy** ([`proxy/`](./proxy)): the public entry point, a Caddy container that forwards to Wiki.js. It also handles redirects, brand icons, `sitemap.xml` and `robots.txt`, serves the [Study Browser](./proxy/studies/README.md), and runs the [correction relay](./proxy/RELAY.md).
+- **Hosting**: [Railway](https://railway.app/)
 
 ## 🤝 Contributing
 
