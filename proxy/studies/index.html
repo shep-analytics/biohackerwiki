@@ -61,6 +61,11 @@ button:hover{border-color:#45454b}button:disabled{opacity:.35;cursor:default}
 <div id="meta"></div>
 <table><thead><tr><th data-k="score">Score</th><th data-k="title">Study</th><th data-k="topic" class="hm">Topic</th><th data-k="design" class="hm">Design</th><th data-k="n" class="hm">Size</th><th data-k="year">Year</th><th data-k="finding">Finding</th></tr></thead><tbody id="tb"></tbody></table>
 <div id="pg"><button id="prev">Prev</button><span id="pi"></span><button id="next">Next</button></div>
+<section id="dataset" style="margin-top:28px;border-top:1px solid var(--line);padding-top:14px">
+<h2 style="font-size:15px;margin:0 0 6px;color:var(--ink)">Open dataset</h2>
+<p class="disc">Biohacker Wiki publishes an open dataset of its scored study lists, the <a href="https://github.com/shep-analytics/biohackerwiki-evidence-dataset">Biohacker Wiki Evidence Dataset</a> on GitHub (CC BY 4.0). Version 1.1.0 covers 36 topics, with data as of November 3, 2026. Newer topics and later corrections are not in it yet. <a href="https://raw.githubusercontent.com/shep-analytics/biohackerwiki-evidence-dataset/main/studies.csv">Download studies.csv</a>.</p>
+<p class="disc">How to cite this dataset: Biohacker Wiki (2026). Biohacker Wiki Evidence Dataset (v1.1.0) [Data set]. https://biohackerwiki.com</p>
+</section>
 </main>
 <script>
 const PER=100,$=id=>document.getElementById(id),F=['q','topic','design','finding','min','from','to','sort'];
