@@ -105,6 +105,7 @@ fails the check. Lower the ceilings in `KNOWN_DEFECTS` as rows are fixed. A year
 | `caddy validate --adapter caddyfile --config proxy/Caddyfile` | valid |
 | `actionlint` 1.7.12, `python3 -m py_compile`, `jq empty` | pass |
 | Each script run 10 times | 0 failures |
+| GitHub Actions, run 51679424591 (`gh pr checks`) | both jobs pass, including the built image |
 | 35 deliberate breakages, one at a time | 34 caught |
 
 The uncaught breakage was swapping the `replace`/`encode` order, which does not change behavior (finding 4).
@@ -113,8 +114,8 @@ The uncaught breakage was swapping the `replace`/`encode` order, which does not 
 
 | | Before | After, local | After, GitHub |
 |---|---|---|---|
-| `static.py` | none | 3.0 to 6.5 s | CI_STATIC |
-| `smoke.py` | none | 1.9 to 4.8 s | CI_SMOKE |
+| `static.py` | none | 3.0 to 6.5 s | 2 s (job 6 s) |
+| `smoke.py` | none | 1.9 to 4.8 s | 1 s (job 3 min 41 s, of which 191 s is the first uncached image build) |
 
 Local times are from 10 runs each on a shared machine under heavy load (load average over 100 on 12 cores).
 
