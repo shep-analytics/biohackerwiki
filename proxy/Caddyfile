@@ -173,7 +173,10 @@
 	handle_path /studies/* {
 		root * /srv/studies
 		header Cache-Control "public, max-age=300"
-		file_server
+		# data/v1/*.json ship with .br files built in the Dockerfile
+		file_server {
+			precompressed br
+		}
 	}
 
 	# Brand icons
