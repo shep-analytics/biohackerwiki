@@ -11,7 +11,7 @@ raw) to show 100 rows, and the proxy recompressed those 21.4 MB on every request
 |---|---|---|
 | Study Browser first view, page + data transferred | 4,525,105 B | 23,576 B |
 | Same, opened on one topic (`?topic=creatine`) | 4,525,105 B | 83,660 B |
-| Same, opened on a search across all topics | 4,525,105 B | 2,663,031 B |
+| Same, opened on a search across all topics | 4,525,105 B | 2,680,112 B |
 | `<option>` elements in the page | 25,547 | 64 |
 | `studies.json`, zstd | 4,517,863 B | 2,970,652 B |
 | `studies.json`, gzip | 4,754,218 B | 4,434,110 B |
