@@ -1,7 +1,9 @@
-FROM alpine:3.20 AS sum
-RUN apk add --no-cache jq
-COPY studies/studies.json /studies.json
-RUN jq '{studies: (.studies | length), topics: (.stats | keys | length), generated: .generated}' /studies.json > /summary.json
+# summary.json, precompressed studies.json, and the Study Browser's data files
+FROM alpine:3.20 AS studies
+RUN apk add --no-cache python3 zstd
+COPY build_studies.py /
+COPY studies /studies
+RUN python3 /build_studies.py /studies /out
 
 # Official Caddy plus one module, replace-response, for the homepage <title>
 # rewrite in the Caddyfile. Pinned to a commit (the module has no releases).
@@ -14,7 +16,7 @@ RUN apk add --no-cache postgresql16-client curl jq
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY brand /srv/brand
 COPY studies /srv/studies
-COPY --from=sum /summary.json /srv/studies/summary.json
+COPY --from=studies /out /srv/studies
 COPY sitemap.xml robots.txt /srv/seo/
 COPY relay.sh start.sh /
 RUN chmod +x /relay.sh /start.sh

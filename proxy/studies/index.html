@@ -53,7 +53,7 @@ button:hover{border-color:#45454b}button:disabled{opacity:.35;cursor:default}
 <input id="q" type="search" placeholder="Search title, author, journal, finding…">
 <select id="topic"><option value="">All topics</option></select>
 <select id="design"><option value="">All designs</option></select>
-<select id="finding"><option value="">Any finding</option></select>
+<input id="finding" type="search" placeholder="Finding contains…">
 <select id="min"><option value="">Min score</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
 <input id="from" type="number" placeholder="From yr"><input id="to" type="number" placeholder="To yr">
 <select id="sort"><option value="score">Sort: score</option><option value="year">Sort: year</option><option value="n">Sort: sample size</option><option value="title">Sort: title</option></select>
@@ -69,29 +69,54 @@ button:hover{border-color:#45454b}button:disabled{opacity:.35;cursor:default}
 </main>
 <script>
 const PER=100,$=id=>document.getElementById(id),F=['q','topic','design','finding','min','from','to','sort'];
-let all=[],rows=[],page=0,dir=-1;
+let rows=[],count=0,page=0,dir=-1;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D={};async function load(){$('meta').textContent='Loading studies…';D=await (await fetch('studies.json',{cache:'no-cache'})).json();const nt=Object.keys(D.stats||{}).length;if(nt>0)$('ntopics').textContent=nt;all=D.studies;
+// Filled in by build_studies.py. Empty means unbuilt: everything comes from studies.json.
+const DATA_VERSION='';
+const BASE=DATA_VERSION?`data/${DATA_VERSION}/`:'';
+let D={},first=null,seq=0;const sets={},pending={};
+const num=s=>{s.year=+s.year||null;s.n=s.n==null?null:+s.n;return s};
+const unpack=t=>t.rows.map(r=>num(Object.fromEntries(t.cols.map((c,i)=>[c,r[i]]))));
+async function getJSON(u,o){const r=await fetch(u,o);if(!r.ok)throw Object.assign(new Error(u+' '+r.status),{status:r.status});return r.json()}
+const uniq=a=>[...new Set(a.filter(Boolean))].sort();
+// The public file. Used unbuilt, or when a newer deploy has replaced this page's data version (404).
+async function loadPublic(){const d=await getJSON('studies.json',{cache:'no-cache'});sets['']=d.studies.map(num);
+ return{...d,total:d.studies.length,topics:uniq(d.studies.map(s=>s.topic)),designs:uniq(d.studies.map(s=>s.design))}}
+// Rows for one topic, or for every topic when topic is ''. Each file is fetched at most once.
+function getRows(topic){if(sets[''])return sets[''];if(sets[topic])return sets[topic];
+ return pending[topic]??=(async()=>{try{sets[topic]=unpack(await getJSON(BASE+(topic?`t/${topic}.json`:'all.json')))}
+  catch(e){if(e.status!=404)throw e;await loadPublic()}return sets['']||sets[topic]})().finally(()=>delete pending[topic])}
+const failed=e=>{console.error(e);$('meta').textContent='Could not load studies. Check your connection and reload the page.'};
+async function load(){$('meta').textContent='Loading studies…';
+ if(BASE)try{D=await getJSON(BASE+'first.json');first=unpack(D)}catch(e){if(e.status!=404)throw e}
+ if(!first)D=await loadPublic();
+ const nt=Object.keys(D.stats||{}).length;if(nt>0)$('ntopics').textContent=nt;
  $('def').textContent='Included: '+(D.definition||'')+(D.generated?' Updated '+D.generated+'.':'');
- all.forEach(s=>{s.year=+s.year||null;s.n=s.n==null?null:+s.n});
- all.forEach(s=>s._t=[s.title,s.first_author,s.journal,s.topic,s.design,s.finding,s.score_reason,s.pmid].join(' ').toLowerCase());
- for(const k of['topic','design','finding'])[...new Set(all.map(s=>s[k]).filter(Boolean))].sort().forEach(v=>$(k).add(new Option(v,v)));
+ D.topics.forEach(v=>$('topic').add(new Option(v,v)));D.designs.forEach(v=>$('design').add(new Option(v,v)));
  const p=new URLSearchParams(location.search);F.forEach(k=>{if(p.has(k))$(k).value=p.get(k)});if(p.has('dir'))dir=+p.get('dir');page=+(p.get('page')||1)-1;
- apply(false)}
-function apply(reset=true){if(reset)page=0;const v=Object.fromEntries(F.map(k=>[k,$(k).value.trim()]));
- const terms=v.q.toLowerCase().split(/\s+/).filter(Boolean),min=+v.min||0,from=+v.from||0,to=+v.to||1e4;
- rows=all.filter(s=>(!v.topic||s.topic==v.topic)&&(!v.design||s.design==v.design)&&(!v.finding||s.finding==v.finding)&&(+s.score||0)>=min&&(+s.year||0)>=from&&(+s.year||0)<=to&&terms.every(t=>s._t.includes(t)));
- const k=v.sort;rows.sort((a,b)=>{const x=a[k],y=b[k];return (typeof x=='number'&&typeof y=='number'?x-y:String(x??'').localeCompare(String(y??'')))*dir});
+ await apply(false)}
+async function apply(reset=true){if(reset)page=0;const id=++seq,v=Object.fromEntries(F.map(k=>[k,$(k).value.trim()]));
  const p=new URLSearchParams();F.forEach(k=>{if(v[k]&&!(k=='sort'&&v[k]=='score'))p.set(k,v[k])});if(dir!=-1)p.set('dir',dir);if(page)p.set('page',page+1);
  const st=D.stats||{},sk=v.topic?[v.topic]:Object.keys(st);$('stats').textContent=(v.topic?'':'Per topic: ')+sk.map(k=>st[k]?`${k}: ${st[k].found.toLocaleString()} found, ${st[k].listed.toLocaleString()} listed`:'').filter(Boolean).join(' · ');
- history.replaceState(null,'',location.pathname+(p+''?'?'+p:''));render()}
-function render(){const pages=Math.max(1,Math.ceil(rows.length/PER));page=Math.min(page,pages-1);
+ history.replaceState(null,'',location.pathname+(p+''?'?'+p:''));
+ // The unfiltered first page ships in first.json, so opening the page needs no row file.
+ if(first&&!sets['']&&!(p+'')){rows=first;count=D.total;return render()}
+ let all=getRows(v.topic);if(!Array.isArray(all)){$('meta').textContent='Loading studies…';try{all=await all}catch(e){if(id==seq)failed(e);return}if(id!=seq)return}
+ const terms=v.q.toLowerCase().split(/\s+/).filter(Boolean),fd=v.finding.toLowerCase(),min=+v.min||0,from=+v.from||0,to=+v.to||1e4;
+ const text=s=>s._t??=[s.title,s.first_author,s.journal,s.topic,s.design,s.finding,s.score_reason,s.pmid].join(' ').toLowerCase();
+ rows=all.filter(s=>(!v.topic||s.topic==v.topic)&&(!v.design||s.design==v.design)&&(!fd||String(s.finding??'').toLowerCase().includes(fd))&&(+s.score||0)>=min&&(+s.year||0)>=from&&(+s.year||0)<=to&&terms.every(t=>text(s).includes(t)));
+ const k=v.sort;rows.sort((a,b)=>{const x=a[k],y=b[k];return (typeof x=='number'&&typeof y=='number'?x-y:String(x??'').localeCompare(String(y??'')))*dir});
+ count=rows.length;render()}
+function render(){const pages=Math.max(1,Math.ceil(count/PER));page=Math.min(page,pages-1);
  $('tb').innerHTML=rows.slice(page*PER,page*PER+PER).map(s=>{const link=s.url||(s.pmid?'https://pubmed.ncbi.nlm.nih.gov/'+s.pmid+'/':'');
  return `<tr><td class="s" title="${esc(s.score_reason)}">${esc(s.score)}/5</td><td>${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)}<div class="r">${esc(s.first_author)} · ${esc(s.journal)}${s.pmid?' · PMID '+esc(s.pmid):''}</div>${s.score_reason?`<div class="r">Score basis: ${esc(s.score_reason)}</div>`:''}</td><td class="hm">${esc(s.topic)}</td><td class="hm">${esc(s.design)}</td><td class="hm">${esc(s.design_n||s.n)}</td><td>${esc(s.year)}</td><td class="fd">${esc(s.finding)}</td></tr>`}).join('');
  if(!rows.length)$('tb').innerHTML='<tr><td colspan="7" class="r">No studies match these filters.</td></tr>';
- $('meta').textContent=`${rows.length.toLocaleString()} of ${all.length.toLocaleString()} studies`;$('pi').textContent=`Page ${page+1} of ${pages}`;$('prev').disabled=page==0;$('next').disabled=page>=pages-1}
-let t;$('q').oninput=()=>{clearTimeout(t);t=setTimeout(apply,120)};F.slice(1).forEach(k=>$(k).onchange=()=>apply());
+ $('meta').textContent=`${count.toLocaleString()} of ${D.total.toLocaleString()} studies`;$('pi').textContent=`Page ${page+1} of ${pages}`;$('prev').disabled=page==0;$('next').disabled=page>=pages-1}
+let t;for(const k of['q','finding']){$(k).oninput=()=>{clearTimeout(t);t=setTimeout(apply,120)};
+ // Start fetching when a search box gets focus, so results are ready sooner.
+ $(k).onfocus=()=>{if(D.total)Promise.resolve(getRows($('topic').value)).catch(()=>{})}}
+F.filter(k=>k!='q'&&k!='finding').forEach(k=>$(k).onchange=()=>apply());
 document.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if($('sort').querySelector(`option[value=${k}]`)){if($('sort').value==k)dir=-dir;else{ $('sort').value=k;dir=-1}}else{dir=-dir}apply()});
 $('prev').onclick=()=>{page--;apply(false);scrollTo(0,0)};$('next').onclick=()=>{page++;apply(false);scrollTo(0,0)};
-load();
+load().catch(failed);
 </script><p class="disc" style="text-align:center;margin:40px 0 24px">Research summaries, not medical advice. <a href="/about/disclaimer">Disclaimer</a> · <a href="/about/corrections">Corrections</a></p></body></html>

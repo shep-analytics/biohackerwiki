@@ -82,9 +82,6 @@ send_one() {
 }
 
 run_once() {
-	key=$(q "SELECT value->>'pass' FROM settings WHERE key = 'mail'") || { log "settings query failed"; return; }
-	[ -n "$key" ] || { log "no Resend key in settings.mail.pass"; return; }
-
 	rows=$(q "
 SELECT json_build_object(
 	'id', c.id, 'locale', p.\"localeCode\", 'path', p.path, 'title', p.title,
@@ -95,12 +92,16 @@ WHERE c.id > (SELECT v FROM bw_relay_state WHERE k = 'watermark')
 ORDER BY c.id
 LIMIT 20") || { log "comments query failed"; return; }
 
+	# Nothing new: one query per poll is enough.
+	[ -n "$rows" ] || return
+
+	key=$(q "SELECT value->>'pass' FROM settings WHERE key = 'mail'") || { log "settings query failed"; return; }
+	[ -n "$key" ] || { log "no Resend key in settings.mail.pass"; return; }
+
 	# json_build_object escapes newlines, so each row is exactly one line.
-	if [ -n "$rows" ]; then
-		printf '%s\n' "$rows" | while IFS= read -r row; do
-			send_one "$row" || break
-		done
-	fi
+	printf '%s\n' "$rows" | while IFS= read -r row; do
+		send_one "$row" || break
+	done
 
 	q "UPDATE bw_relay_state SET v = s.m FROM (SELECT max(comment_id) AS m FROM bw_relay_sent) s
 WHERE k = 'watermark' AND s.m > v" >/dev/null || log "watermark update failed"
