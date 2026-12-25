@@ -26,15 +26,14 @@ ROOT = Path(__file__).resolve().parent.parent
 PROXY = ROOT / "proxy"
 SITE = "https://biohackerwiki.com"
 
-# Defects already in studies.json when these checks were added (2026-12-24).
-# Lower a ceiling when rows are corrected. Raise one only after checking the new
-# rows against their abstracts.
+# Defects this file has had before, all cleared on 2026-12-25. Raise a ceiling only
+# after checking the new rows against their abstracts.
 KNOWN_DEFECTS = {
-    "studies_pooled over 1000 (usually records retrieved, not studies pooled)": 189,
-    "studies_pooled is 0": 2,
-    "same PMID has a different n under different topics": 6,
-    "same PMID has a different studies_pooled under different topics": 31,
-    "same PMID has a different score under different topics": 27,
+    "studies_pooled over 1000 (usually records retrieved, not studies pooled)": 0,
+    "studies_pooled is 0": 0,
+    "same PMID has a different n under different topics": 0,
+    "same PMID has a different studies_pooled under different topics": 0,
+    "same PMID has a different score under different topics": 0,
 }
 
 STUDY_FIELDS = {
