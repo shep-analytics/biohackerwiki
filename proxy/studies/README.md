@@ -1,6 +1,6 @@
 # Study browser (/studies)
 
-Static page served by the proxy. It never touches Wiki.js.
+Static page served by the proxy at `/studies/`; requests never reach Wiki.js.
 
 ## Format
 

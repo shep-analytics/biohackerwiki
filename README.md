@@ -4,7 +4,7 @@ An open-source, community-driven knowledge base for biohacking, nootropics, supp
 
 ## 🌐 Live Wiki
 
-https://biohackerwiki.com, with a [Study Browser](https://biohackerwiki.com/studies/) for the scored study lists.
+<https://biohackerwiki.com>, running on [Wiki.js](https://js.wiki/), with a [Study Browser](https://biohackerwiki.com/studies/) for the scored study lists. Articles are edited in the wiki, not in this repository.
 
 ## 🎯 Mission
 
@@ -19,11 +19,13 @@ Create a comprehensive, evidence-based resource for biohackers that:
 - [Contributing](./CONTRIBUTING.md): How to add/edit content
 - [Article Template](./templates/article-template.md): Standard format for entries
 
+The wiki's own pages are the current rules, and these files are older than them: [How to Contribute](https://biohackerwiki.com/about/how-to-contribute), [Article Template](https://biohackerwiki.com/about/article-template), [Evidence Levels](https://biohackerwiki.com/about/evidence-levels).
+
 ## 🚀 Deployment
 
-The site runs on [Railway](https://railway.app/):
-- **Wiki**: [Wiki.js](https://js.wiki/) with PostgreSQL. Articles live there, not in this repo.
-- **Proxy**: [`proxy/`](./proxy/), a Caddy container in front of the wiki. It serves the Study Browser, sitemap, robots.txt and icons, handles redirects, and runs the [correction relay](./proxy/RELAY.md).
+- **Wiki**: Wiki.js with PostgreSQL
+- **Proxy** ([`proxy/`](./proxy)): the public entry point, a Caddy container that forwards to Wiki.js. It also handles redirects, brand icons, `sitemap.xml` and `robots.txt`, serves the [Study Browser](./proxy/studies/README.md), and runs the [correction relay](./proxy/RELAY.md).
+- **Hosting**: [Railway](https://railway.app/)
 
 A push to `main` redeploys the proxy. Before pushing, run `scripts/check_all.sh` (see [evals/README.md](./evals/README.md)). AI agents: read [AGENTS.md](./AGENTS.md) first.
 
