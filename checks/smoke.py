@@ -191,6 +191,14 @@ def run_checks(get, expect, image: bool) -> None:
             if enc == "gzip":
                 expect("studies.json gzip content", gzip.decompress(body) == (PROXY / "studies/studies.json").read_bytes(), True)
         data = json.loads((PROXY / "studies/studies.json").read_text())
+        for name, rows in (("first", 100), ("all", len(data["studies"])), ("t/creatine", data["stats"]["creatine"]["listed"])):
+            path = f"/studies/data/v1/{name}.json"
+            status, headers, body = get(path)
+            expect(path, (status, headers["Content-Type"], json.loads(body)["count"]), (200, "application/json", rows))
+            status, headers, body = get(path, **{"Accept-Encoding": "gzip, deflate, br, zstd"})
+            expect(f"{path} prebuilt br", (status, headers["Content-Encoding"], headers["Content-Length"]),
+                   (200, "br", str(len(body))))
+        expect("unknown topic file", get("/studies/data/v1/t/nope.json")[0], 404)
         want = {"studies": len(data["studies"]), "topics": len(data["stats"]), "generated": data["generated"]}
         expect("/studies/summary.json", json.loads(get("/studies/summary.json")[2]), want)
 

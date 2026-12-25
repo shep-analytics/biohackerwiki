@@ -8,7 +8,8 @@ Article text is in Wiki.js, not here.
 | Path | What |
 |---|---|
 | `proxy/Caddyfile` | Redirects, canonical headers, homepage title rewrite, static routes |
-| `proxy/studies/index.html` | Study Browser UI, one file, no build step |
+| `proxy/studies/index.html` | Study Browser UI, one file, no build step. Loads `data/v1/`, or `studies.json` if that is missing |
+| `proxy/build_study_browser.py`, `proxy/build_studies.py` | Run by the Dockerfile: per-topic browser files, and `summary.json` plus compressed `studies.json` |
 | `proxy/studies/studies.json` | 26,000+ study rows, 21 MB. Query it, never print or open it whole |
 | `proxy/studies/README.md` | Data format and how to correct a count. Read before editing data |
 | `proxy/sitemap.xml` | Built by `proxy/build_sitemap.py` from a Wiki.js page list |
