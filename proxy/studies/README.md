@@ -10,7 +10,10 @@ Static page served by the proxy at `/studies/`; requests never reach Wiki.js.
 - `studies[]`: `topic, pmid, title, first_author, year, journal, design, n, studies_pooled, design_n, score, score_reason, finding, url`, plus `searched` on topics added since November 3, 2026. `year` and `pmid` are strings. `n` and `studies_pooled` are positive integers or null.
 - One paper can appear under several topics, one row each.
 
-`summary.json` (study and topic counts plus `generated`, used by the home page) is built from `studies.json` by the Dockerfile.
+The Docker build runs `proxy/build_studies.py`, which derives these from `studies.json` (do not commit them):
+
+- `summary.json`: study and topic counts plus `generated`, used by the home page.
+- `studies.json.gz` and `studies.json.zst`: precompressed copies that Caddy serves to anyone downloading the dataset.
 
 ## Updating data
 

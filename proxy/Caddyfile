@@ -24,7 +24,7 @@
 
 (brand) {
 	root * /srv/brand
-	header Cache-Control "public, max-age=3600, must-revalidate"
+	header Cache-Control "public, max-age=86400"
 	file_server
 }
 
@@ -176,7 +176,10 @@
 	handle_path /studies/* {
 		root * /srv/studies
 		header Cache-Control "public, max-age=300"
-		file_server
+		# .zst/.gz copies are written by build_studies.py
+		file_server {
+			precompressed zstd gzip
+		}
 	}
 
 	# Brand icons
