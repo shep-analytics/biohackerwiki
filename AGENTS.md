@@ -14,6 +14,7 @@ Article text is in Wiki.js, not here.
 | `proxy/sitemap.xml` | Built by `proxy/build_sitemap.py` from a Wiki.js page list |
 | `proxy/relay.sh`, `proxy/RELAY.md` | Emails wiki comments to the corrections inbox |
 | `scripts/`, `evals/` | Checks, and proof that they work: `evals/README.md` |
+| `checks/` | What CI runs on every pull request: `static.py` (offline) and `smoke.py` (real proxy config, stub wiki) |
 
 ## Guardrails
 
@@ -29,6 +30,8 @@ Article text is in Wiki.js, not here.
 ```sh
 scripts/check_all.sh                                  # all offline checks and evals, a few seconds
 scripts/check_all.sh --since origin/main --strict     # dataset part: only problems you added
+python3 checks/static.py                              # CI's offline checks
+python3 checks/smoke.py --caddy /tmp/caddy-bw         # CI's proxy checks, with the Caddy build described below
 python3 scripts/check_live.py                         # live links, citations, lastmod (GET only, under a minute)
 
 jq -c '.studies[] | select(.pmid == "40056718")' proxy/studies/studies.json

@@ -30,4 +30,6 @@ python3 scripts/check_studies.py --since origin/main --strict
 
 It prints the expected score for any row that was missed. Read the abstract for each suspect.
 
+Also run `python3 checks/static.py` from the repo root. CI runs it on every pull request.
+
 A push to `main` redeploys the proxy.
