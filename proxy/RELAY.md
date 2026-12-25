@@ -3,8 +3,9 @@
 `relay.sh` runs in the background of the proxy container (started by `start.sh`, caddy stays in
 the foreground). Every `RELAY_INTERVAL` seconds it reads new Wiki.js v2 comments (correction
 submissions) from the wiki database and emails each one to the corrections inbox through the
-Resend HTTP API. The Resend API key is read fresh each loop from the Wiki.js mail settings
-(`settings.value->>'pass'` where `key = 'mail'`) and is never logged.
+Resend HTTP API. When there is something to send, the Resend API key is read fresh from the
+Wiki.js mail settings (`settings.value->>'pass'` where `key = 'mail'`); it is never logged. An idle
+poll runs one query, so a missing key is only logged once a comment is waiting.
 
 If the relay crashes, `start.sh` restarts it after 30 seconds. It never stops caddy.
 

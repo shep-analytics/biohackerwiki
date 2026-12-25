@@ -1,7 +1,9 @@
-FROM alpine:3.20 AS sum
-RUN apk add --no-cache jq
-COPY studies/studies.json /studies.json
-RUN jq '{studies: (.studies | length), topics: (.stats | keys | length), generated: .generated}' /studies.json > /summary.json
+# summary.json and precompressed copies of studies.json
+FROM alpine:3.20 AS studies
+RUN apk add --no-cache python3 zstd
+COPY build_studies.py /
+COPY studies/studies.json /studies/studies.json
+RUN python3 /build_studies.py /studies /out
 
 # Smaller views of studies.json for the Study Browser page, compressed once
 # here so Caddy does not have to do it on every request.
@@ -23,7 +25,7 @@ RUN apk add --no-cache postgresql16-client curl jq
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY brand /srv/brand
 COPY studies /srv/studies
-COPY --from=sum /summary.json /srv/studies/summary.json
+COPY --from=studies /out /srv/studies
 COPY --from=browser /v1 /srv/studies/data/v1
 COPY sitemap.xml robots.txt /srv/seo/
 COPY relay.sh start.sh /
