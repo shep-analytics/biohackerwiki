@@ -17,7 +17,6 @@ h1{font-size:34px;line-height:1.2;font-weight:650;letter-spacing:-.022em;color:v
 a{color:var(--accent);text-decoration:underline;text-decoration-color:var(--accent-u);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:#efe0bd;text-decoration-color:currentColor}
 .disc a{color:var(--ink2)}
-#sample{display:none;background:#2a1414;color:#f0c8c8;border:1px solid #4a2222;padding:8px 12px;border-radius:8px;margin-bottom:12px;font-size:13.5px}
 .f{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 14px}
 .f input,.f select{height:36px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg2);color:var(--ink);font:inherit;font-size:13.5px;outline:none;transition:border-color .15s}
 .f select{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b6b6b' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
@@ -41,13 +40,13 @@ button{height:32px;padding:0 14px;border:1px solid var(--line2);border-radius:8p
 button:hover{border-color:#45454b}button:disabled{opacity:.35;cursor:default}
 @media(max-width:700px){#finding{width:auto;flex:1 1 100%}.hm{display:none}main{padding:28px 18px 80px}h1{font-size:28px}.lead{font-size:15.5px}
  th[data-k=finding],td.fd{display:none}.f select,.f input[type=number]{flex:1 1 calc(50% - 4px);width:auto}
- header .here,header .sep{display:none}th{top:56px}}
+ header .here,header .sep{display:none}}
 </style></head><body>
 <header><img src="/brand/mark.svg" alt=""><a href="/">Biohacker Wiki</a><span class="sep">/</span><span class="here">Study browser</span><a class="back" href="/">Back to the wiki</a></header>
 <main>
 <h1>Study browser</h1>
 <p class="lead">Human trials and reviews from PubMed for <span id="ntopics">46</span> of the wiki's topics. Each is scored 1 to 5 for study design.</p>
-<p class="disc">For information only, not medical advice. See the <a href="/about/disclaimer">disclaimer</a>. The scoring rules are on <a id="scoreLink" href="/about/study-scores">Study Scores</a>.</p>
+<p class="disc">For information only, not medical advice. See the <a href="/about/disclaimer">disclaimer</a>. The scoring rules are on <a href="/about/study-scores">Study Scores</a>.</p>
 <p id="def" class="disc"></p><p id="stats" class="disc"></p>
 <div class="f">
 <input id="q" type="search" placeholder="Search title, author, journal, finding…">

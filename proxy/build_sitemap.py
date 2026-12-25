@@ -47,12 +47,6 @@ def clean_path(path: str) -> str:
     return path
 
 
-def loc_for(path: str) -> str:
-    if path in ("", "home"):
-        return f"{HOME}/"
-    return f"{HOME}/{path}"
-
-
 def entries(pages: list[dict]) -> list[tuple[str, str]]:
     out = []
     seen = set()
@@ -72,7 +66,7 @@ def entries(pages: list[dict]) -> list[tuple[str, str]]:
         path = clean_path(p.get("path") or "")
         if not path or path == "home" or path in EXCLUDE_PATHS:
             continue
-        add(loc_for(path), day(p.get("updatedAt")))
+        add(f"{HOME}/{path}", day(p.get("updatedAt")))
 
     # Static studies browser index (not a Wiki.js page)
     add(f"{HOME}/{STUDIES_INDEX}", day(None))
