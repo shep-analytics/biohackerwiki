@@ -1,9 +1,5 @@
 {
 	admin off
-	# replace-response must run on uncompressed HTML; encode then compresses
-	# for the client. The module defaults to after encode, which would miss
-	# the title strings once gzip is applied.
-	order replace before encode
 	auto_https off
 	servers {
 		# Only Railway's edge can reach this service; trust its X-Forwarded-* headers
@@ -29,6 +25,20 @@
 (brand) {
 	root * /srv/brand
 	header Cache-Control "public, max-age=86400"
+	file_server
+}
+
+# Serve one brand file whatever the request path: import icon <file>
+(icon) {
+	rewrite * /{args[0]}
+	import brand
+}
+
+# Crawler files: import seo <content type>
+(seo) {
+	root * /srv/seo
+	header Content-Type {args[0]}
+	header Cache-Control "public, max-age=3600"
 	file_server
 }
 
@@ -143,20 +153,13 @@
 	@oldpep path_regexp oldpep ^/peptides-research-compounds(/.*)?$
 	redir @oldpep /research-peptides-compounds{re.oldpep.1} 301
 
-
 	# robots.txt and sitemap for search engines
 	redir /robots /robots.txt 301
 	handle /robots.txt {
-		root * /srv/seo
-		header Content-Type "text/plain; charset=utf-8"
-		header Cache-Control "public, max-age=3600"
-		file_server
+		import seo "text/plain; charset=utf-8"
 	}
 	handle /sitemap.xml {
-		root * /srv/seo
-		header Content-Type "application/xml; charset=utf-8"
-		header Cache-Control "public, max-age=3600"
-		file_server
+		import seo "application/xml; charset=utf-8"
 	}
 
 	# First-party Umami analytics: only the tracker script and the event endpoint
@@ -172,15 +175,7 @@
 	redir /studies /studies/ 308
 	handle_path /studies/* {
 		root * /srv/studies
-		# data/<version>/ names contain a content hash, so they never change.
-		# Only for files that exist: a 404 must not be cached.
-		@versioned {
-			path /data/*
-			file
-		}
-		header @versioned Cache-Control "public, max-age=31536000, immutable"
-		@unversioned not path /data/*
-		header @unversioned Cache-Control "public, max-age=300"
+		header Cache-Control "public, max-age=300"
 		# .zst/.gz copies are written by build_studies.py
 		file_server {
 			precompressed zstd gzip
@@ -191,59 +186,43 @@
 	handle_path /brand/* {
 		import brand
 	}
-	@wjfav16 path /_assets/favicons/favicon-16x16.png
-	handle @wjfav16 {
-		rewrite * /mark-16.png
-		import brand
+	handle /_assets/favicons/favicon-16x16.png {
+		import icon mark-16.png
 	}
-	@wjfav32 path /_assets/favicons/favicon-32x32.png
-	handle @wjfav32 {
-		rewrite * /mark-32.png
-		import brand
+	handle /_assets/favicons/favicon-32x32.png {
+		import icon mark-32.png
 	}
-	@wjapple path /_assets/favicons/apple-touch-icon.png
-	handle @wjapple {
-		rewrite * /mark-180.png
-		import brand
+	handle /_assets/favicons/apple-touch-icon.png {
+		import icon mark-180.png
 	}
-	@wjfav path /_assets/favicons/*
-	handle @wjfav {
-		rewrite * /mark-192.png
-		import brand
+	handle /_assets/favicons/* {
+		import icon mark-192.png
 	}
 	handle /favicon.ico {
-		rewrite * /favicon.ico
-		import brand
+		import icon favicon.ico
 	}
-	@fav16 path /images/favicon-16.png
-	handle @fav16 {
-		rewrite * /mark-16.png
-		import brand
+	handle /images/favicon-16.png {
+		import icon mark-16.png
 	}
 	@fav32 path /images/favicon-32.png /images/favicon-*.png
 	handle @fav32 {
-		rewrite * /mark-32.png
-		import brand
+		import icon mark-32.png
 	}
 	@apple path /apple-touch-icon*.png /images/apple-touch-icon*.png
 	handle @apple {
-		rewrite * /mark-180.png
-		import brand
+		import icon mark-180.png
 	}
 	@i192 path /images/icon-192.png /images/icon-maskable-192.png
 	handle @i192 {
-		rewrite * /mark-192.png
-		import brand
+		import icon mark-192.png
 	}
 	@i512 path /images/icon-512.png /images/icon-maskable-512.png /images/icon-maskable-1024.png /images/icon-monochrome-*.png
 	handle @i512 {
-		rewrite * /mark-512.png
-		import brand
+		import icon mark-512.png
 	}
 	handle /static/manifest.webmanifest {
 		header Content-Type application/manifest+json
-		rewrite * /manifest.webmanifest
-		import brand
+		import icon manifest.webmanifest
 	}
 
 	# Tag listing pages: let crawlers follow links but keep them out of the index
@@ -261,13 +240,13 @@
 	# visible headline, so the title can't change in Wiki.js without changing
 	# the on-page heading. Rewrite only the two head tags, only on "/", in the
 	# server HTML so crawlers see it. Upstream is asked for an uncompressed body
-	# so replace can match; encode still compresses the response to the client.
-	@home path /
-	handle @home {
+	# so replace can match. replace must sit inside encode (its default order), so
+	# it sees the plain HTML and encode compresses the result for the client.
+	handle / {
 		request_header -Accept-Encoding
 		replace {
 			"<title>Biohacker Wiki | Biohacker Wiki</title>" "<title>Biohacker Wiki: Evidence-graded supplements, sleep, fitness &amp; longevity</title>"
-			`<meta property="og:title" content="Biohacker Wiki">` `<meta property="og:title" content="Biohacker Wiki: Evidence-graded supplements, sleep, fitness &amp; longevity">`
+			"<meta property=\"og:title\" content=\"Biohacker Wiki\">" "<meta property=\"og:title\" content=\"Biohacker Wiki: Evidence-graded supplements, sleep, fitness &amp; longevity\">"
 		}
 		import wikijs
 	}

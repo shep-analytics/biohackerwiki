@@ -1,8 +1,8 @@
-# summary.json, precompressed studies.json, and the Study Browser's data files
+# summary.json and precompressed copies of studies.json
 FROM alpine:3.20 AS studies
 RUN apk add --no-cache python3 zstd
 COPY build_studies.py /
-COPY studies /studies
+COPY studies/studies.json /studies/studies.json
 RUN python3 /build_studies.py /studies /out
 
 # Official Caddy plus one module, replace-response, for the homepage <title>

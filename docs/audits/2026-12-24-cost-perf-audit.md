@@ -2,6 +2,11 @@
 
 Pass 2 of 5. Branch `holiday-audit/2-cost-perf-audit`, based on `92ab2e0`. Nothing here is merged or deployed.
 
+> **Merge note:** the Study Browser loading described here (`data/<content hash>/` files, the "Finding contains…" box,
+> one-year caching) was not merged. The per-topic files from the
+> 10x speedup pass (PR #5) replace it. What was merged from this pass: precompressed `studies.json`,
+> the relay fix and one-day brand caching. The numbers below describe the original branch.
+
 ## Summary
 
 The main waste was the Study Browser. Every first visit downloaded the whole dataset (4.5 MB compressed, 21.4 MB
