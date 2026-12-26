@@ -41,8 +41,8 @@ jq '.stats.creatine' proxy/studies/studies.json
 python3 -m http.server 8765 -d proxy/studies          # Study Browser at http://localhost:8765
 ```
 
-As of December 24, 2026 the dataset and sitemap checks fail on existing data. The known failures are in
-`docs/audits/2026-12-24-agent-tooling-evals.md`. Use `--since origin/main` to see only your own.
+As of December 25, 2026 the dataset check passes, with 22 suspects that were read and are correct. The sitemap check
+still fails on existing data; see `docs/audits/2026-12-24-agent-tooling-evals.md`. Use `--since origin/main` to see only your own.
 
 ## Validating the Caddyfile
 
