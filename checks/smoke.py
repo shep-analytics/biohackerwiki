@@ -198,6 +198,7 @@ def run_checks(get, expect, image: bool) -> None:
             status, headers, raw = get(path, **{"Accept-Encoding": enc, "If-None-Match": 'W/"stub"'})
             body = (gzip.decompress(raw) if headers["Content-Encoding"] == "gzip" else raw).decode()
             what = f"{path} ({enc})"
+            expect(f"{what} encoding", headers["Content-Encoding"], "gzip" if enc == "gzip" else None)
             expect(f"{what} status, ETag", (status, headers["ETag"]), (200, None))
             if headers["Content-Length"]:
                 expect(f"{what} Content-Length", headers["Content-Length"], str(len(raw)))
@@ -219,7 +220,7 @@ def run_checks(get, expect, image: bool) -> None:
         expect(f"{path} renamed", (re.findall(r"<h1[^>]*>(.*?)</h1>", body), "application/ld+json" in body),
                ([html.escape(RENAMED)], False))
         status, _, body = get(path + "?gone")
-        expect(f"{path} gone", (status, b"<h1" in body, b"ld+json" in body), (404, False, False))
+        expect(f"{path} gone", (status, body), (404, GONE))
         status, headers, _ = get(path, method="HEAD")
         expect(f"{path} HEAD", (status, headers["Content-Length"]), (200, None))
     expect("a page next to a study page is untouched", get("/lifestyle-protocols/pilates")[2], HOME)
@@ -238,6 +239,7 @@ def run_checks(get, expect, image: bool) -> None:
         ("/static/manifest.webmanifest", "application/manifest+json", "brand/manifest.webmanifest"),
         ("/brand/mark.svg", "image/svg+xml", "brand/mark.svg"),
         ("/brand/og-card.png", "image/png", "brand/og-card.png"),
+        ("/brand/logo.png", "image/png", "brand/logo.png"),
         ("/favicon.ico", None, "brand/favicon.ico"),
         ("/_assets/favicons/favicon-16x16.png", "image/png", "brand/mark-16.png"),
         ("/_assets/favicons/favicon-32x32.png", "image/png", "brand/mark-32.png"),

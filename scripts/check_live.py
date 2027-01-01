@@ -86,8 +86,16 @@ def study_page_problems(page, body):
         n = len(re.findall(pattern, body))
         if n != 1:
             out.append(f"{n} {what} in the server HTML, expected 1 (not deployed, or Wiki.js changed the text the proxy replaces)")
-    out += [f"still in the server HTML: {s}" for s in ('<meta property="og:image">', 'is-internal-link is-invalid-page">')
-            if s in body]
+    card = '<meta property="og:image" content="https://biohackerwiki.com/brand/og-card.png">'
+    link = f'<a href="/studies/?topic={page["topic"]}" class="is-internal-link is-valid-page">'
+    out += [f"not in the server HTML: {s}" for s in (card, link) if s not in body]
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', body, re.S):
+        try:
+            names = [x.get("name") for x in json.loads(block)["@graph"] if x["@type"] == "WebPage"]
+        except (ValueError, KeyError, TypeError, AttributeError):
+            names = None
+        if names != [wiki["title"]]:
+            out.append("the JSON-LD does not parse or does not name this page")
     return out
 
 

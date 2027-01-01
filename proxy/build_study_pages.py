@@ -122,11 +122,6 @@ def json_ld(page: dict, cfg: dict, stats: dict) -> dict:
                 "url": f"{SITE}/studies/?topic={page['topic']}",
                 "isAccessibleForFree": True,
                 "creator": {"@id": ORG},
-                "distribution": {
-                    "@type": "DataDownload",
-                    "encodingFormat": "application/json",
-                    "contentUrl": f"{SITE}/studies/studies.json",
-                },
             },
         ],
     }
@@ -142,8 +137,9 @@ def byline(page: dict) -> str:
     """The <h1> and the lines under it, as a regexp replacement for PAGE_TAG."""
     searched = page["searched"]
     return (
-        '$1<h1 class="bw-h1">$2</h1>'
-        '<p class="bw-meta">Compiled by <a href="/about/how-to-contribute">Biohacker Wiki</a>, an open wiki with '
+        # v-pre: Vue draws this text as it is, whatever a title contains.
+        '$1<h1 class="bw-h1" v-pre>$2</h1>'
+        '<p class="bw-meta" v-pre>Compiled by <a href="/about/how-to-contribute">Biohacker Wiki</a>, an open wiki with '
         'no affiliate links or sponsored content (<a href="/about/disclaimer">disclaimer</a>).<br>'
         f'Evidence last reviewed: <time datetime="{searched}">{searched}</time> (PubMed search) · '
         'Page last updated: <time datetime="$3">$3</time><br>'
@@ -187,13 +183,15 @@ def render(cfg: dict, stats: dict) -> str:
                    "\t@head method HEAD\n"
                    "\theader @head -Content-Length\n"
                    "\t# One replace per rule: in a shared one, a long replacement that is not the last\n"
-                   "\t# makes the module fail the whole page with a 500.\n")
+                   "\t# makes the module fail the whole page with a 500. Only a 200 is rewritten, so an\n"
+                   "\t# error page from the wiki is passed on as it is.\n")
         for kind, a, b in replacements(page, cfg, stats):
             if kind == "re":  # in a regexp { and } must stay as written, and the replacement has none
                 assert "{" not in b and "}" not in b and "`" not in a + b
-                out.append(f"\treplace @get re `{a}` `{b}`\n")
+                rule = f"re `{a}` `{b}`"
             else:
-                out.append(f"\treplace @get {quote(a)} {quote(b)}\n")
+                rule = f"{quote(a)} {quote(b)}"
+            out.append("\treplace @get {\n\t\tmatch {\n\t\t\tstatus 200\n\t\t}\n" f"\t\t{rule}\n" "\t}\n")
         out.append("\timport wikijs\n}\n")
     return "".join(out)
 

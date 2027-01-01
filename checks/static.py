@@ -215,9 +215,13 @@ def check_study_pages() -> None:
     if len(set(paths)) != len(paths):
         error("study_pages.json: a path is listed twice")
     for page in cfg["pages"]:
-        section, topic, last = (page["path"].split("/") + ["", "", ""])[1:4]
-        if last != "studies" or topic != page["topic"] or section not in cfg["sections"]:
+        section = page["path"].split("/")[1]
+        if page["path"] != f"/{section}/{page['topic']}/studies" or section not in cfg["sections"]:
             error(f"study_pages.json: {page['path']} is not /<known section>/<topic>/studies")
+        # Caddy reads {$...} as an environment variable, Vue reads {{...}} as code.
+        for bad in ("{$", "{{", "`", "\u2014"):
+            if bad in json.dumps(page, ensure_ascii=False):
+                error(f"study_pages.json: {page['path']} contains {bad!r}")
         if page["topic"] not in stats:
             error(f"study_pages.json: topic {page['topic']} is not in studies.json")
         for key in ("published", "searched"):
