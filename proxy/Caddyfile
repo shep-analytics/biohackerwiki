@@ -204,7 +204,11 @@
 	handle /images/favicon-16.png {
 		import icon mark-16.png
 	}
-	@fav32 path /images/favicon-32.png /images/favicon-*.png
+	# Excludes favicon-16 itself: Caddy does not promise to try the block above first.
+	@fav32 {
+		path /images/favicon-*.png
+		not path /images/favicon-16.png
+	}
 	handle @fav32 {
 		import icon mark-32.png
 	}
@@ -250,6 +254,10 @@
 		}
 		import wikijs
 	}
+
+	# Study pages: <h1>, canonical <link>, JSON-LD, byline and dates in the server
+	# HTML. One handle block per page, built by build_study_pages.py.
+	import study_pages.caddy
 
 	handle {
 		import wikijs

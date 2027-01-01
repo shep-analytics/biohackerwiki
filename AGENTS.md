@@ -12,6 +12,7 @@ Article text is in Wiki.js, not here.
 | `proxy/build_study_browser.py`, `proxy/build_studies.py` | Run by the Dockerfile: per-topic browser files, and `summary.json` plus compressed `studies.json` |
 | `proxy/studies/studies.json` | 26,000+ study rows, 21 MB. Query it, never print or open it whole |
 | `proxy/studies/README.md` | Data format and how to correct a count. Read before editing data |
+| `proxy/study_pages.json`, `proxy/build_study_pages.py` | Study pages that get an `<h1>`, canonical link, JSON-LD, byline and dates in the server HTML. The script writes `proxy/study_pages.caddy`; rerun it after editing the JSON and commit both |
 | `proxy/sitemap.xml` | Built by `proxy/build_sitemap.py` from a Wiki.js page list |
 | `proxy/relay.sh`, `proxy/RELAY.md` | Emails wiki comments to the corrections inbox |
 | `scripts/`, `evals/` | Checks, and proof that they work: `evals/README.md` |

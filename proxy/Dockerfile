@@ -22,7 +22,7 @@ RUN xcaddy build --with github.com/caddyserver/replace-response@80962887e4c680ab
 FROM caddy:2-alpine
 COPY --from=caddy /usr/bin/caddy /usr/bin/caddy
 RUN apk add --no-cache postgresql16-client curl jq
-COPY Caddyfile /etc/caddy/Caddyfile
+COPY Caddyfile study_pages.caddy /etc/caddy/
 COPY brand /srv/brand
 COPY studies /srv/studies
 COPY --from=studies /out /srv/studies

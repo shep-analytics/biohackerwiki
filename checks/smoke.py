@@ -10,10 +10,13 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import html
 import http.client
 import http.server
 import json
 import os
+import re
+import shutil
 import socket
 import subprocess
 import sys
@@ -29,13 +32,33 @@ HOME = (b'<html><head><title>Biohacker Wiki | Biohacker Wiki</title>'
         b'<body><h1>Biohacker Wiki</h1>' + b'<p>text</p>' * 100 + b'</body></html>')
 
 
+sys.path.insert(0, str(PROXY))
+import build_study_pages as sp  # noqa: E402
+
+
+def study_page(page: dict) -> bytes:
+    """A study page the way Wiki.js sends it: no <h1>, no canonical link, an empty og:image."""
+    return (f'<html><head><title>{page["title"]} | Biohacker Wiki</title>{sp.OG_IMAGE}</head>'
+            f'<body><div id="root"><page title="{page["title"]}">{sp.CONTENT_START}<blockquote><p>'
+            f'{sp.invalid_link(page)}<strong>All studies</strong></a></p></blockquote>'
+            + "<p>text</p>" * 100 + "</div></template></page></div></body></html>").encode()
+
+
+STUDY_PAGES = {p["path"]: study_page(p) for p in sp.load()[0]["pages"]}
+
+
 class Wiki(http.server.BaseHTTPRequestHandler):
-    """Stands in for Wiki.js: same page everywhere, gzipped if asked."""
+    """Stands in for Wiki.js: the home page everywhere but the study pages, gzipped if asked."""
 
     def do_GET(self):
-        body, zipped = HOME, "gzip" in self.headers.get("Accept-Encoding", "")
+        body, zipped = STUDY_PAGES.get(self.path, HOME), "gzip" in self.headers.get("Accept-Encoding", "")
+        if self.headers.get("If-None-Match"):
+            self.send_response(304)
+            self.end_headers()
+            return
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("ETag", 'W/"stub"')
         if zipped:
             body = gzip.compress(body)
             self.send_header("Content-Encoding", "gzip")
@@ -88,6 +111,7 @@ def main() -> int:
             for src, dest in (("/srv/brand", "brand"), ("/srv/studies", "studies"), ("/srv/seo", "")):
                 conf = conf.replace(f"root * {src}\n", f'root * "{PROXY / dest}"\n')
             Path(tmp, "Caddyfile").write_text(conf)
+            shutil.copy(PROXY / "study_pages.caddy", tmp)
             env |= {"XDG_DATA_HOME": tmp, "XDG_CONFIG_HOME": tmp}
             cmd = [args.caddy, "run", "--config", f"{tmp}/Caddyfile", "--adapter", "caddyfile"]
         log = open(Path(tmp, "log"), "w+")
@@ -148,6 +172,31 @@ def run_checks(get, expect, image: bool) -> None:
                (True, True, True))
     expect("/supplements body is untouched", get("/supplements")[2], HOME)
 
+    # Study pages: the server HTML carries what Wiki.js only adds in the browser, or not at all.
+    cfg, stats = sp.load()
+    for page in cfg["pages"]:
+        path = page["path"]
+        for enc in ("identity", "gzip"):
+            status, headers, raw = get(path, **{"Accept-Encoding": enc, "If-None-Match": 'W/"stub"'})
+            body = (gzip.decompress(raw) if headers["Content-Encoding"] == "gzip" else raw).decode()
+            what = f"{path} ({enc})"
+            expect(f"{what} status, ETag", (status, headers["ETag"]), (200, None))
+            if headers["Content-Length"]:
+                expect(f"{what} Content-Length", headers["Content-Length"], str(len(raw)))
+            expect(f"{what} h1", re.findall(r"<h1[^>]*>(.*?)</h1>", body), [html.escape(page["title"])])
+            expect(f"{what} canonical", re.findall(r'<link rel="canonical" href="([^"]*)">', body),
+                   ["https://biohackerwiki.com" + path])
+            found = re.findall(r'<script type="application/ld\+json">(.*?)</script>', body, re.S)
+            expect(f"{what} JSON-LD", [json.loads(x) for x in found], [sp.json_ld(page, cfg, stats)])
+            expect(f"{what} dates", re.findall(r'<time datetime="([^"]*)">', body), [page["searched"], page["updated"]])
+            expect(f"{what} byline, methods, og:image, browser link",
+                   [s in body for s in ("Compiled by", 'href="/about/study-scores"', 'href="/about/evidence-levels"',
+                                        '<meta property="og:image" content="https://biohackerwiki.com/brand/og-card.png">',
+                                        sp.invalid_link(page).replace("is-invalid-page", "is-valid-page"))],
+                   [True] * 5)
+            expect(f"{what} leftovers", [s in body for s in (sp.OG_IMAGE, "is-invalid-page", "\\{", "\\}")], [False] * 4)
+    expect("a page next to a study page is untouched", get("/lifestyle-protocols/pilates")[2], HOME)
+
     _, headers, _ = get("/supplements/zinc")
     expect("canonical", headers["Link"], '<https://biohackerwiki.com/supplements/zinc>; rel="canonical"')
     expect("page robots tag", headers["X-Robots-Tag"], None)
@@ -161,6 +210,7 @@ def run_checks(get, expect, image: bool) -> None:
         ("/studies/studies.json", "application/json", "studies/studies.json"),
         ("/static/manifest.webmanifest", "application/manifest+json", "brand/manifest.webmanifest"),
         ("/brand/mark.svg", "image/svg+xml", "brand/mark.svg"),
+        ("/brand/og-card.png", "image/png", "brand/og-card.png"),
         ("/favicon.ico", None, "brand/favicon.ico"),
         ("/_assets/favicons/favicon-16x16.png", "image/png", "brand/mark-16.png"),
         ("/_assets/favicons/favicon-32x32.png", "image/png", "brand/mark-32.png"),

@@ -4,11 +4,14 @@
 Fails on: a sitemap URL that errors or redirects, an internal link in article
 text that errors, a link to a missing #anchor
 (including a [N] citation with no reference N), a linked article missing from the
-sitemap, sitemap lastmod older than the page's own update date, and em dashes in article text.
+sitemap, sitemap lastmod older than the page's own update date, em dashes in article text,
+and a study page whose title, description or dates in proxy/study_pages.json no longer
+match the wiki, or whose server HTML lacks what the proxy adds (see study_page_problems).
 Needs network, takes under a minute. Not part of check_all.sh.
 Exit codes: 0 pass, 1 fail, 2 could not run.
 """
-import argparse, collections, functools, html, re, sys, urllib.error, urllib.parse, urllib.request
+import argparse, collections, functools, html, json, re, sys, urllib.error, urllib.parse, urllib.request
+from datetime import date
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -60,6 +63,33 @@ def anchors(body):
     return ids
 
 
+def study_page_problems(page, body):
+    """What is wrong with one page of proxy/study_pages.json, given its live HTML.
+
+    The proxy copies these facts into the <h1>, the date line and the JSON-LD, so a
+    wiki edit that changes one must be copied into study_pages.json.
+    """
+    out = []
+    m = re.search(r'<page\b[^>]*?\btitle="([^"]*)" description="([^"]*)"[^>]*?'
+                  r'\bcreated-at="(\d{4}-\d\d-\d\d)[^"]*" updated-at="(\d{4}-\d\d-\d\d)', body)
+    if not m:
+        return ["no <page> tag with title, description and dates; the wiki markup may have changed"]
+    wiki = dict(zip(("title", "description", "published", "updated"), map(html.unescape, m.groups())))
+    out += [f"{k} is {wiki[k]!r} in the wiki, {page[k]!r} in study_pages.json" for k in wiki if wiki[k] != page[k]]
+    text = html.unescape(re.sub(r"<[^>]+>", "", article(body)))
+    d = date.fromisoformat(page["searched"])
+    if f"PubMed search on {d:%B} {d.day}, {d.year}" not in text:
+        out.append(f"the article does not say its PubMed search was on {page['searched']}")
+    for what, pattern in (("<h1>", r"<h1\b"), ("canonical <link>", r'<link rel="canonical"'),
+                          ("JSON-LD block", r'<script type="application/ld\+json">')):
+        n = len(re.findall(pattern, body))
+        if n != 1:
+            out.append(f"{n} {what} in the server HTML, expected 1 (not deployed, or Wiki.js changed the text the proxy replaces)")
+    out += [f"still in the server HTML: {s}" for s in ('<meta property="og:image">', 'is-internal-link is-invalid-page">')
+            if s in body]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.parse_args()
@@ -103,6 +133,10 @@ def main():
             if frag not in ids and urllib.parse.unquote(frag) not in ids:
                 out.append(f"missing anchor {path}#{frag} {where}")
     out += [f"stale lastmod {p}: sitemap {a}, page updated {b}" for p, a, b in stale]
+    for page in json.loads((sm.ROOT / "proxy/study_pages.json").read_text())["pages"]:
+        status, body = pages.get(page["path"]) or get(page["path"])
+        problems = study_page_problems(page, body) if status == 200 else [f"{status} {body[:80]}"]
+        out += [f"study page {page['path']}: {p}" for p in problems]
     for p in out:
         print("FAIL", p)
     print(f"live: {len(out)} failures ({articles} articles, {len(links)} distinct internal links, {len(stale)} stale lastmod)")
