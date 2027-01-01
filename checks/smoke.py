@@ -65,7 +65,10 @@ class Wiki(http.server.BaseHTTPRequestHandler):
         self.send_header("X-Stub-Path", self.path)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        if self.command == "GET":
+            self.wfile.write(body)
+
+    do_HEAD = do_GET
 
     def log_message(self, *a):
         pass
@@ -90,9 +93,9 @@ def main() -> int:
     env = {"PORT": str(port), "UPSTREAM": f"127.0.0.1:{wiki.server_port}"}
     failures = []
 
-    def get(path, host="biohackerwiki.com", **headers):
+    def get(path, host="biohackerwiki.com", method="GET", **headers):
         c = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
-        c.request("GET", path, headers={"Host": host, **headers})
+        c.request(method, path, headers={"Host": host, **headers})
         r = c.getresponse()
         return r.status, r.headers, r.read()
 
@@ -195,6 +198,8 @@ def run_checks(get, expect, image: bool) -> None:
                                         sp.invalid_link(page).replace("is-invalid-page", "is-valid-page"))],
                    [True] * 5)
             expect(f"{what} leftovers", [s in body for s in (sp.OG_IMAGE, "is-invalid-page", "\\{", "\\}")], [False] * 4)
+        status, headers, _ = get(path, method="HEAD")
+        expect(f"{path} HEAD", (status, headers["Content-Length"]), (200, None))
     expect("a page next to a study page is untouched", get("/lifestyle-protocols/pilates")[2], HOME)
 
     _, headers, _ = get("/supplements/zinc")

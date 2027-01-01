@@ -23,7 +23,6 @@ PROXY = Path(__file__).resolve().parent
 OUT = PROXY / "study_pages.caddy"
 SITE = "https://biohackerwiki.com"
 ORG = f"{SITE}/#organization"
-DATASET_REPO = "https://github.com/shep-analytics/biohackerwiki-evidence-dataset"
 
 # The strings in the Wiki.js HTML that each block replaces. scripts/check_live.py
 # checks that every page still has each of them exactly once.
@@ -32,10 +31,12 @@ OG_IMAGE = '<meta property="og:image">'
 CONTENT_START = '<template slot="contents"><div>'
 
 # The injected <h1> is the page title, so the copy Wiki.js draws in its own
-# header (a <div>, never a heading) is hidden for everyone.
+# header (a <div>, never a heading) is hidden for everyone, but only on a page
+# that has the <h1>: if Wiki.js changes its markup and the <h1> is not added,
+# the wiki's own title stays.
 STYLE = (
     "<style>"
-    ".page-header-section{display:none!important}"
+    "body:has(h1.bw-h1) .page-header-section{display:none!important}"
     ".contents h1.bw-h1{font-size:34px!important;line-height:1.2!important;font-weight:650!important;"
     "letter-spacing:-.022em!important;margin:36px 0 14px!important}"
     "@media (max-width:600px){.contents h1.bw-h1{font-size:28px!important;margin-top:8px!important}}"
@@ -98,6 +99,8 @@ def json_ld(page: dict, cfg: dict, stats: dict) -> dict:
                 "inLanguage": "en",
                 "datePublished": page["published"],
                 "dateModified": page["updated"],
+                # The day the studies were searched, screened and scored, not the last page edit.
+                "lastReviewed": page["searched"],
                 "author": {"@id": ORG},
                 "publisher": {"@id": ORG},
                 "breadcrumb": {"@id": url + "#breadcrumb"},
@@ -110,10 +113,8 @@ def json_ld(page: dict, cfg: dict, stats: dict) -> dict:
                 "description": f"{listed:,} human studies on {page['name']} from a PubMed search on "
                                f"{long_date(page['searched'])}, each scored 1 to 5 for study design.",
                 "url": f"{SITE}/studies/?topic={page['topic']}",
-                "license": "https://creativecommons.org/licenses/by/4.0/",
                 "isAccessibleForFree": True,
                 "creator": {"@id": ORG},
-                "sameAs": DATASET_REPO,
                 "distribution": {
                     "@type": "DataDownload",
                     "encodingFormat": "application/json",
@@ -137,7 +138,8 @@ def body(page: dict) -> str:
         f'<h1 class="bw-h1">{e(page["title"])}</h1>'
         '<p class="bw-meta">Compiled by <a href="/about/how-to-contribute">Biohacker Wiki</a>, an open wiki with '
         'no affiliate links or sponsored content (<a href="/about/disclaimer">disclaimer</a>).<br>'
-        f'PubMed search: {time_tag(page["searched"])} · Page last updated: {time_tag(page["updated"])}<br>'
+        f'Evidence last reviewed: {time_tag(page["searched"])} (PubMed search) · '
+        f'Page last updated: {time_tag(page["updated"])}<br>'
         'How studies are graded: <a href="/about/study-scores">Study Scores (1 to 5)</a> and '
         '<a href="/about/evidence-levels">Evidence Levels</a> · '
         '<a href="/about/corrections">Suggest a correction</a></p>'
@@ -172,7 +174,12 @@ def render(cfg: dict, stats: dict) -> str:
                    "\trequest_header -If-None-Match\n"
                    "\trequest_header -If-Modified-Since\n"
                    "\theader -ETag\n"
-                   "\treplace {\n")
+                   "\t# GET only: on a HEAD request replace has no body and would send Content-Length: 0.\n"
+                   "\t# HEAD sends no length at all, because the wiki's own would be too short.\n"
+                   "\t@get method GET\n"
+                   "\t@head method HEAD\n"
+                   "\theader @head -Content-Length\n"
+                   "\treplace @get {\n")
         out += [f"\t\t{quote(a)} {quote(b)}\n" for a, b in replacements(page, cfg, stats)]
         out.append("\t}\n\timport wikijs\n}\n")
     return "".join(out)
