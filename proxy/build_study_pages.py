@@ -24,11 +24,15 @@ OUT = PROXY / "study_pages.caddy"
 SITE = "https://biohackerwiki.com"
 ORG = f"{SITE}/#organization"
 
-# The strings in the Wiki.js HTML that each block replaces. scripts/check_live.py
-# checks that every page still has each of them exactly once.
+# What each block looks for in the Wiki.js HTML. scripts/check_live.py fails when a
+# page no longer gets an addition because Wiki.js stopped sending one of these.
 HEAD_END = "</head>"
 OG_IMAGE = '<meta property="og:image">'
 CONTENT_START = '<template slot="contents"><div>'
+# The <page> tag up to the article: $2 is the title, $3 the day of the last edit.
+# Both are read from the response, so a wiki edit shows up without a change here.
+PAGE_TAG = (r'(<page [^>]* title="([^"]*)"[^>]* updated-at="(\d{4}-\d\d-\d\d)T[^>]*>'
+            + CONTENT_START + ")")
 
 # The injected <h1> is the page title, so the copy Wiki.js draws in its own
 # header (a <div>, never a heading) is hidden for everyone, but only on a page
@@ -50,8 +54,12 @@ def long_date(iso: str) -> str:
     return f"{d:%B} {d.day}, {d.year}"
 
 
-def time_tag(iso: str) -> str:
-    return f'<time datetime="{iso}">{long_date(iso)}</time>'
+def head_tags(page: dict) -> str:
+    """The <title> and description exactly as Wiki.js sends them. The JSON-LD repeats both,
+    so it is attached to this text: after a wiki edit to either, it is left out, not wrong."""
+    e = html.escape
+    return (f'<title>{e(page["title"])} | Biohacker Wiki</title>'
+            f'<meta name="description" content="{e(page["description"])}">')
 
 
 def invalid_link(page: dict) -> str:
@@ -98,7 +106,6 @@ def json_ld(page: dict, cfg: dict, stats: dict) -> dict:
                 "description": page["description"],
                 "inLanguage": "en",
                 "datePublished": page["published"],
-                "dateModified": page["updated"],
                 # The day the studies were searched, screened and scored, not the last page edit.
                 "lastReviewed": page["searched"],
                 "author": {"@id": ORG},
@@ -125,44 +132,44 @@ def json_ld(page: dict, cfg: dict, stats: dict) -> dict:
     }
 
 
-def head(page: dict, cfg: dict, stats: dict) -> str:
+def structured_data(page: dict, cfg: dict, stats: dict) -> str:
     # "</" cannot appear inside a <script>; JSON allows the escaped form.
     data = json.dumps(json_ld(page, cfg, stats), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    return (f'<link rel="canonical" href="{SITE}{page["path"]}">'
-            f'<script type="application/ld+json">{data}</script>{STYLE}')
+    return f'<script type="application/ld+json">{data}</script>'
 
 
-def body(page: dict) -> str:
-    e = html.escape
+def byline(page: dict) -> str:
+    """The <h1> and the lines under it, as a regexp replacement for PAGE_TAG."""
+    searched = page["searched"]
     return (
-        f'<h1 class="bw-h1">{e(page["title"])}</h1>'
+        '$1<h1 class="bw-h1">$2</h1>'
         '<p class="bw-meta">Compiled by <a href="/about/how-to-contribute">Biohacker Wiki</a>, an open wiki with '
         'no affiliate links or sponsored content (<a href="/about/disclaimer">disclaimer</a>).<br>'
-        f'Evidence last reviewed: {time_tag(page["searched"])} (PubMed search) · '
-        f'Page last updated: {time_tag(page["updated"])}<br>'
+        f'Evidence last reviewed: <time datetime="{searched}">{searched}</time> (PubMed search) · '
+        'Page last updated: <time datetime="$3">$3</time><br>'
         'How studies are graded: <a href="/about/study-scores">Study Scores (1 to 5)</a> and '
         '<a href="/about/evidence-levels">Evidence Levels</a> · '
         '<a href="/about/corrections">Suggest a correction</a></p>'
     )
 
 
-def replacements(page: dict, cfg: dict, stats: dict) -> list[tuple[str, str]]:
-    """(search, replacement) pairs for one page, in the order Caddy applies them."""
-    bad = invalid_link(page)
+def replacements(page: dict, cfg: dict, stats: dict) -> list[tuple[str, str, str]]:
+    """(kind, search, replacement) for one page; kind is "re" for a regexp, else ""."""
+    bad, tags = invalid_link(page), head_tags(page)
     return [
-        (OG_IMAGE, f'<meta property="og:image" content="{SITE}/brand/og-card.png">'),
-        (HEAD_END, head(page, cfg, stats) + HEAD_END),
-        (CONTENT_START, CONTENT_START + body(page)),
-        (bad, bad.replace("is-invalid-page", "is-valid-page")),
+        ("", OG_IMAGE, f'<meta property="og:image" content="{SITE}/brand/og-card.png">'),
+        ("", tags, tags + structured_data(page, cfg, stats)),
+        ("", HEAD_END, f'<link rel="canonical" href="{SITE}{page["path"]}">{STYLE}{HEAD_END}'),
+        ("re", PAGE_TAG, byline(page)),
+        ("", bad, bad.replace("is-invalid-page", "is-valid-page")),
     ]
 
 
 def quote(s: str) -> str:
-    """A Caddyfile string. Braces are escaped so Caddy never reads JSON as a placeholder."""
-    for a, b in (("\\", "\\\\"), ('"', '\\"'), ("{", "\\{"), ("}", "\\}")):
-        s = s.replace(a, b)
-    assert "\n" not in s
-    return f'"{s}"'
+    """A Caddyfile string that Caddy reads as written: backquoted, so quotes and backslashes
+    need no escape, and with braces escaped so JSON is never read as a placeholder."""
+    assert "`" not in s and "\n" not in s, s
+    return "`" + s.replace("{", "\\{").replace("}", "\\}") + "`"
 
 
 def render(cfg: dict, stats: dict) -> str:
@@ -179,9 +186,15 @@ def render(cfg: dict, stats: dict) -> str:
                    "\t@get method GET\n"
                    "\t@head method HEAD\n"
                    "\theader @head -Content-Length\n"
-                   "\treplace @get {\n")
-        out += [f"\t\t{quote(a)} {quote(b)}\n" for a, b in replacements(page, cfg, stats)]
-        out.append("\t}\n\timport wikijs\n}\n")
+                   "\t# One replace per rule: in a shared one, a long replacement that is not the last\n"
+                   "\t# makes the module fail the whole page with a 500.\n")
+        for kind, a, b in replacements(page, cfg, stats):
+            if kind == "re":  # in a regexp { and } must stay as written, and the replacement has none
+                assert "{" not in b and "}" not in b and "`" not in a + b
+                out.append(f"\treplace @get re `{a}` `{b}`\n")
+            else:
+                out.append(f"\treplace @get {quote(a)} {quote(b)}\n")
+        out.append("\timport wikijs\n}\n")
     return "".join(out)
 
 

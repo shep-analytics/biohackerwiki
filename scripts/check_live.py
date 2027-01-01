@@ -66,15 +66,16 @@ def anchors(body):
 def study_page_problems(page, body):
     """What is wrong with one page of proxy/study_pages.json, given its live HTML.
 
-    The proxy copies these facts into the <h1>, the date line and the JSON-LD, so a
-    wiki edit that changes one must be copied into study_pages.json.
+    The proxy copies these facts into the JSON-LD and the date line, and leaves the
+    JSON-LD out once the title or description differs, so a wiki edit that changes
+    one must be copied into study_pages.json.
     """
     out = []
     m = re.search(r'<page\b[^>]*?\btitle="([^"]*)" description="([^"]*)"[^>]*?'
-                  r'\bcreated-at="(\d{4}-\d\d-\d\d)[^"]*" updated-at="(\d{4}-\d\d-\d\d)', body)
+                  r'\bcreated-at="(\d{4}-\d\d-\d\d)', body)
     if not m:
         return ["no <page> tag with title, description and dates; the wiki markup may have changed"]
-    wiki = dict(zip(("title", "description", "published", "updated"), map(html.unescape, m.groups())))
+    wiki = dict(zip(("title", "description", "published"), map(html.unescape, m.groups())))
     out += [f"{k} is {wiki[k]!r} in the wiki, {page[k]!r} in study_pages.json" for k in wiki if wiki[k] != page[k]]
     text = html.unescape(re.sub(r"<[^>]+>", "", article(body)))
     d = date.fromisoformat(page["searched"])

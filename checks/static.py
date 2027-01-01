@@ -220,10 +220,8 @@ def check_study_pages() -> None:
             error(f"study_pages.json: {page['path']} is not /<known section>/<topic>/studies")
         if page["topic"] not in stats:
             error(f"study_pages.json: topic {page['topic']} is not in studies.json")
-        for key in ("published", "searched", "updated"):
+        for key in ("published", "searched"):
             date.fromisoformat(page[key])
-        if not page["published"] <= page["updated"]:
-            error(f"study_pages.json: {page['path']} was updated before it was published")
 
 
 def check_dockerfile() -> None:

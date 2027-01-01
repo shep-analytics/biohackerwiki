@@ -36,27 +36,42 @@ sys.path.insert(0, str(PROXY))
 import build_study_pages as sp  # noqa: E402
 
 
-def study_page(page: dict) -> bytes:
+EDITED = "2026-12-24"
+
+
+def study_page(page: dict, title: str | None = None) -> bytes:
     """A study page the way Wiki.js sends it: no <h1>, no canonical link, an empty og:image."""
-    return (f'<html><head><title>{page["title"]} | Biohacker Wiki</title>{sp.OG_IMAGE}</head>'
-            f'<body><div id="root"><page title="{page["title"]}">{sp.CONTENT_START}<blockquote><p>'
+    e = html.escape
+    title = e(title or page["title"])
+    return (f'<html><head><title>{title} | Biohacker Wiki</title>'
+            f'<meta name="description" content="{e(page["description"])}">{sp.OG_IMAGE}</head>'
+            f'<body><div id="root"><page locale="en" path="{page["path"][1:]}" title="{title}" '
+            f'description="{e(page["description"])}" created-at="{page["published"]}T10:00:00.000Z" '
+            f'updated-at="{EDITED}T22:00:00.000Z" author-name="Administrator">{sp.CONTENT_START}<blockquote><p>'
             f'{sp.invalid_link(page)}<strong>All studies</strong></a></p></blockquote>'
             + "<p>text</p>" * 100 + "</div></template></page></div></body></html>").encode()
 
 
 STUDY_PAGES = {p["path"]: study_page(p) for p in sp.load()[0]["pages"]}
+# The same page after a wiki editor renamed it, and a page the wiki no longer has.
+RENAMED, GONE = 'Renamed & "quoted" title', b"<html><head><title>Not found</title></head><body>gone</body></html>"
 
 
 class Wiki(http.server.BaseHTTPRequestHandler):
     """Stands in for Wiki.js: the home page everywhere but the study pages, gzipped if asked."""
 
     def do_GET(self):
-        body, zipped = STUDY_PAGES.get(self.path, HOME), "gzip" in self.headers.get("Accept-Encoding", "")
+        path, _, query = self.path.partition("?")
+        body, zipped = STUDY_PAGES.get(path, HOME), "gzip" in self.headers.get("Accept-Encoding", "")
         if self.headers.get("If-None-Match"):
             self.send_response(304)
             self.end_headers()
             return
-        self.send_response(200)
+        if query == "renamed":
+            body = study_page(next(p for p in sp.load()[0]["pages"] if p["path"] == path), RENAMED)
+        elif query == "gone":
+            body = GONE
+        self.send_response(404 if query == "gone" else 200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("ETag", 'W/"stub"')
         if zipped:
@@ -191,13 +206,20 @@ def run_checks(get, expect, image: bool) -> None:
                    ["https://biohackerwiki.com" + path])
             found = re.findall(r'<script type="application/ld\+json">(.*?)</script>', body, re.S)
             expect(f"{what} JSON-LD", [json.loads(x) for x in found], [sp.json_ld(page, cfg, stats)])
-            expect(f"{what} dates", re.findall(r'<time datetime="([^"]*)">', body), [page["searched"], page["updated"]])
+            expect(f"{what} dates", re.findall(r'<time datetime="([^"]*)">([^<]*)</time>', body),
+                   [(page["searched"], page["searched"]), (EDITED, EDITED)])
             expect(f"{what} byline, methods, og:image, browser link",
                    [s in body for s in ("Compiled by", 'href="/about/study-scores"', 'href="/about/evidence-levels"',
                                         '<meta property="og:image" content="https://biohackerwiki.com/brand/og-card.png">',
                                         sp.invalid_link(page).replace("is-invalid-page", "is-valid-page"))],
                    [True] * 5)
-            expect(f"{what} leftovers", [s in body for s in (sp.OG_IMAGE, "is-invalid-page", "\\{", "\\}")], [False] * 4)
+            expect(f"{what} leftovers", [s in body for s in (sp.OG_IMAGE, "is-invalid-page", "\\{", "\\}", "$1")], [False] * 5)
+        # After a rename in the wiki the <h1> follows, and the JSON-LD, which would name the old title, is left out.
+        body = get(path + "?renamed")[2].decode()
+        expect(f"{path} renamed", (re.findall(r"<h1[^>]*>(.*?)</h1>", body), "application/ld+json" in body),
+               ([html.escape(RENAMED)], False))
+        status, _, body = get(path + "?gone")
+        expect(f"{path} gone", (status, b"<h1" in body, b"ld+json" in body), (404, False, False))
         status, headers, _ = get(path, method="HEAD")
         expect(f"{path} HEAD", (status, headers["Content-Length"]), (200, None))
     expect("a page next to a study page is untouched", get("/lifestyle-protocols/pilates")[2], HOME)
