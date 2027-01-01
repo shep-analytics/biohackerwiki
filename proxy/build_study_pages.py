@@ -26,7 +26,7 @@ ORG = f"{SITE}/#organization"
 
 # What each block looks for in the Wiki.js HTML. scripts/check_live.py fails when a
 # page no longer gets an addition because Wiki.js stopped sending one of these.
-HEAD_END = "</head>"
+HEAD_START, HEAD_END = "<head>", "</head>"
 OG_IMAGE = '<meta property="og:image">'
 CONTENT_START = '<template slot="contents"><div>'
 # The <page> tag up to the article: $2 is the title, $3 the day of the last edit.
@@ -106,8 +106,6 @@ def json_ld(page: dict, cfg: dict, stats: dict) -> dict:
                 "description": page["description"],
                 "inLanguage": "en",
                 "datePublished": page["published"],
-                # The day the studies were searched, screened and scored, not the last page edit.
-                "lastReviewed": page["searched"],
                 "author": {"@id": ORG},
                 "publisher": {"@id": ORG},
                 "breadcrumb": {"@id": url + "#breadcrumb"},
@@ -155,7 +153,10 @@ def replacements(page: dict, cfg: dict, stats: dict) -> list[tuple[str, str, str
     return [
         ("", OG_IMAGE, f'<meta property="og:image" content="{SITE}/brand/og-card.png">'),
         ("", tags, tags + structured_data(page, cfg, stats)),
-        ("", HEAD_END, f'<link rel="canonical" href="{SITE}{page["path"]}">{STYLE}{HEAD_END}'),
+        # First in <head>: a script the wiki runs further down adds a canonical link
+        # of its own unless it finds one.
+        ("", HEAD_START, f'{HEAD_START}<link rel="canonical" href="{SITE}{page["path"]}">'),
+        ("", HEAD_END, STYLE + HEAD_END),
         ("re", PAGE_TAG, byline(page)),
         ("", bad, bad.replace("is-invalid-page", "is-valid-page")),
     ]
