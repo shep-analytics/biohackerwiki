@@ -207,6 +207,27 @@ def check_sitemap_builder() -> None:
         error(f"build_sitemap.py: wrong lastmod {got[2]}")
 
 
+def check_study_pages() -> None:
+    run(sys.executable, str(PROXY / "build_study_pages.py"), "--check")
+    cfg = json.loads((PROXY / "study_pages.json").read_text())
+    stats = json.loads((PROXY / "studies/studies.json").read_text())["stats"]
+    paths = [p["path"] for p in cfg["pages"]]
+    if len(set(paths)) != len(paths):
+        error("study_pages.json: a path is listed twice")
+    for page in cfg["pages"]:
+        section = page["path"].split("/")[1]
+        if page["path"] != f"/{section}/{page['topic']}/studies" or section not in cfg["sections"]:
+            error(f"study_pages.json: {page['path']} is not /<known section>/<topic>/studies")
+        # Caddy reads {$...} as an environment variable, Vue reads {{...}} as code.
+        for bad in ("{$", "{{", "`", "\u2014"):
+            if bad in json.dumps(page, ensure_ascii=False):
+                error(f"study_pages.json: {page['path']} contains {bad!r}")
+        if page["topic"] not in stats:
+            error(f"study_pages.json: topic {page['topic']} is not in studies.json")
+        for key in ("published", "searched"):
+            date.fromisoformat(page[key])
+
+
 def check_dockerfile() -> None:
     for line in (PROXY / "Dockerfile").read_text().splitlines():
         if line.startswith("COPY ") and "--from=" not in line:
@@ -250,7 +271,7 @@ def check_links() -> None:
 
 
 def main() -> int:
-    for check in (check_studies, check_sitemap_builder, check_dockerfile,
+    for check in (check_studies, check_sitemap_builder, check_study_pages, check_dockerfile,
                   check_shell, check_page_script, check_links):
         start, before = time.perf_counter(), len(errors)
         try:
